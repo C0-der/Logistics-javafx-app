@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="750.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.FleetController">
+   <children>
+      <Pane prefHeight="750.0" prefWidth="900.0">
+         <children>
+            <ImageView fx:id="img" fitHeight="750.0" fitWidth="900.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/fleet.jpg" />
+               </image>
+            </ImageView>
+
+            <!-- Title -->
+            <Label fx:id="lbl1" layoutX="14.0" layoutY="23.0" text="Fleet Management System" textFill="WHITE">
+               <font>
+                  <Font size="31.0" />
+               </font>
+            </Label>
+
+            <!-- Buttons -->
+            <Button fx:id="mainMenuButton" layoutX="700.0" layoutY="34.0" mnemonicParsing="false" style="-fx-background-color: orange;" onAction="#handleMainMenuButton" text="Main Menu" />
+            <Button fx:id="signOutButton" layoutX="800.0" layoutY="34.0" mnemonicParsing="false" style="-fx-background-color: red;" onAction="#handleSignoutButton" text="Sign Out" textFill="WHITE" />
+
+            <!-- Vehicles Table -->
+            <Label layoutX="20.0" layoutY="90.0" text="VEHICLES" textFill="WHITE">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <TableView fx:id="vehiclesTable" layoutX="20.0" layoutY="110.0" prefHeight="250.0" prefWidth="860.0">
+               <columns>
+                  <TableColumn fx:id="vehicleIdCol" prefWidth="80.0" text="Vehicle ID" />
+                  <TableColumn fx:id="registrationCol" prefWidth="150.0" text="Registration Number" />
+                  <TableColumn fx:id="typeCol" prefWidth="150.0" text="Vehicle Type" />
+                  <TableColumn fx:id="capacityCol" prefWidth="100.0" text="Capacity (kg)" />
+                  <TableColumn fx:id="purchaseDateCol" prefWidth="120.0" text="Purchase Date" />
+                  <TableColumn fx:id="depotIdCol" prefWidth="100.0" text="Depot ID" />
+               </columns>
+            </TableView>
+
+            <!-- Maintenance Table -->
+            <Label layoutX="20.0" layoutY="380.0" text="MAINTENANCE RECORDS" textFill="WHITE">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <TableView fx:id="maintenanceTable" layoutX="20.0" layoutY="400.0" prefHeight="200.0" prefWidth="860.0">
+               <columns>
+                  <TableColumn fx:id="maintenanceIdCol" prefWidth="100.0" text="Maintenance ID" />
+                  <TableColumn fx:id="maintenanceVehicleIdCol" prefWidth="100.0" text="Vehicle ID" />
+                  <TableColumn fx:id="maintenanceTypeCol" prefWidth="200.0" text="Maintenance Type" />
+                  <TableColumn fx:id="maintenanceDateCol" prefWidth="120.0" text="Date" />
+                  <TableColumn fx:id="maintenanceCostCol" prefWidth="100.0" text="Cost ($)" />
+               </columns>
+            </TableView>
+
+            <!-- Vehicles Management Pane -->
+            <Pane fx:id="pane1" layoutX="20.0" layoutY="620.0" opacity="0.9" prefHeight="110.0" prefWidth="420.0" style="-fx-background-color: white; -fx-background-radius: 10px;">
+               <children>
+                  <Label fx:id="lb2" layoutX="160.0" layoutY="10.0" text="Vehicles Management">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Line fx:id="line1" endX="100.0" layoutX="200.0" layoutY="30.0" startX="-100.0" />
+                  <Label fx:id="lbl3" layoutX="30.0" layoutY="45.0" text="➕ Add New Vehicle" style="-fx-cursor: hand;" />
+                  <Label fx:id="lbl4" layoutX="180.0" layoutY="45.0" text="🗑️ Delete Vehicle" style="-fx-cursor: hand;" />
+                  <Label fx:id="lbl5" layoutX="330.0" layoutY="45.0" text="🔄 Refresh" style="-fx-cursor: hand;" />
+               </children>
+            </Pane>
+
+            <!-- Maintenances Management Pane -->
+            <Pane fx:id="pane2" layoutX="460.0" layoutY="620.0" opacity="0.9" prefHeight="110.0" prefWidth="420.0" style="-fx-background-color: white; -fx-background-radius: 10px;">
+               <children>
+                  <Label fx:id="lbl6" layoutX="145.0" layoutY="10.0" text="Maintenances Management">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Line fx:id="line2" endX="100.0" layoutX="200.0" layoutY="30.0" startX="-100.0" />
+                  <Label fx:id="lbl7" layoutX="30.0" layoutY="45.0" text="🔧 Schedule Maintenance" style="-fx-cursor: hand;" />
+                  <Label fx:id="lbl8" layoutX="200.0" layoutY="45.0" text="📋 Refresh Maintenances" style="-fx-cursor: hand;" />
+                  <Label fx:id="lbl9" layoutX="350.0" layoutY="45.0" text="🚫 Retire Vehicle" style="-fx-cursor: hand;" />
+               </children>
+            </Pane>
+
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>
