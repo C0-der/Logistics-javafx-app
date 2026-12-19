@@ -76,7 +76,7 @@ Previously stored plain-text passwords remain usable: they are upgraded only aft
 
 - `pom.xml` — configured a current Maven Surefire provider so JUnit 5 tests are discovered and run.
 - `database/logistics.sql` — clarified the legacy-password upgrade and account-provisioning comments; no DDL changed.
-- `src\main\java\tsiupackages\logistics\LogisticsApp.java` — kept the branded application entry point resizable and corrected the startup error text.
+- `src\main\java\tsiupackages\logistics\LogisticsApp.java` and `ResponsiveLayout.java` — open the application maximized by default and switch the shared screens to compact spacing when the window width drops below 1100 px.
 - `src\main\java\tsiupackages\logistics\LoginController.java` — moved database authentication off the JavaFX UI thread, unified invalid-credential feedback, removed the success popup, and upgrades legacy passwords after successful authentication.
 - `src\main\java\tsiupackages\logistics\PasswordHasher.java` — added salted PBKDF2-HMAC-SHA256 password hashing and legacy-password verification.
 - `src\main\java\tsiupackages\logistics\SvgIcon.java` — added reusable JavaFX vector icons using built-in `SVGPath`, without adding an icon dependency.

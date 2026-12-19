@@ -11,12 +11,14 @@ public class LogisticsApp extends Application {
     public void start(Stage stage) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(LogisticsApp.class.getResource("Login Screen.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 980, 680);
+            Scene scene = new Scene(fxmlLoader.load());
             stage.setTitle("LogisticsApp");
             stage.setScene(scene);
             stage.setMinWidth(780);
             stage.setMinHeight(600);
             stage.setResizable(true);
+            ResponsiveLayout.install(stage);
+            stage.setMaximized(true);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();

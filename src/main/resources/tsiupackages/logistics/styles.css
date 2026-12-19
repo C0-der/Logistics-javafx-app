@@ -242,3 +242,29 @@
     -fx-padding: 12 24 16 24;
     -fx-text-fill: #52677d;
 }
+
+.compact-layout .page-header {
+    -fx-padding: 12 16 12 16;
+}
+
+.compact-layout .page-content {
+    -fx-padding: 14;
+}
+
+.compact-layout .page-title {
+    -fx-font-size: 20px;
+}
+
+.compact-layout .module-card {
+    -fx-pref-width: 290px;
+    -fx-min-height: 150px;
+    -fx-padding: 16;
+}
+
+.compact-layout .app-card {
+    -fx-padding: 14;
+}
+
+.compact-layout .button {
+    -fx-padding: 8 10 8 10;
+}
