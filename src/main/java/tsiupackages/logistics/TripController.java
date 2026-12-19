@@ -33,10 +33,6 @@ public class TripController {
     @FXML
     private Button mainMenuButton, signOut, tripsButton;
 
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/ttlogisticsdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "N12v11a2j1";
-
     private ObservableList<Delivery> deliveryList = FXCollections.observableArrayList();
     private ObservableList<Depot> depotList = FXCollections.observableArrayList();
     private ObservableList<DriverAssignment> assignmentList = FXCollections.observableArrayList();
@@ -426,7 +422,7 @@ public class TripController {
             query = "SELECT * FROM Delivery ORDER BY delivery_date DESC";
         }
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             if (statusFilter != null && !statusFilter.isEmpty()) {
@@ -466,7 +462,7 @@ public class TripController {
                         "JOIN Person p ON da.person_id = p.person_id " +
                         "ORDER BY da.assignment_id DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -494,7 +490,7 @@ public class TripController {
         depotList.clear();
         String query = "SELECT * FROM Depot ORDER BY depot_id";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -608,7 +604,7 @@ public class TripController {
                 "OR EXISTS (SELECT 1 FROM ContractDriver cd WHERE cd.person_id = p.person_id) " +
                 "ORDER BY p.full_name";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -625,7 +621,7 @@ public class TripController {
     private void loadActiveDeliveriesIntoCombo(ComboBox<DeliveryInfo> combo) {
         String query = "SELECT delivery_id, origin, destination FROM Delivery WHERE delivery_status != 'Completed' AND delivery_status != 'Cancelled' ORDER BY delivery_date DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -645,7 +641,7 @@ public class TripController {
     private void callAssignDriverProcedure(int personId, int deliveryId, String role, double hoursWorked) throws SQLException {
         String call = "{CALL assign_driver_to_delivery(?, ?, ?, ?)}";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              CallableStatement cstmt = conn.prepareCall(call)) {
 
             cstmt.setInt(1, personId);
@@ -687,7 +683,7 @@ public class TripController {
 
         String query = "SELECT person_id, driver_name, number_of_deliveries, total_hours_worked FROM Driver_Workload_View ORDER BY number_of_deliveries DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -754,7 +750,7 @@ public class TripController {
 
         String query = "SELECT * FROM Active_Deliveries_View ORDER BY delivery_date DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -832,7 +828,7 @@ public class TripController {
     private void updateDeliveryStatus(int deliveryId, String status) {
         String query = "UPDATE Delivery SET delivery_status = ? WHERE delivery_id = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setString(1, status);
@@ -855,7 +851,7 @@ public class TripController {
         if (result.isPresent() && result.get() == ButtonType.OK) {
             String query = "DELETE FROM Delivery WHERE delivery_id = ?";
 
-            try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            try (Connection conn = DatabaseConfig.getConnection();
                  PreparedStatement pstmt = conn.prepareStatement(query)) {
 
                 pstmt.setInt(1, delivery.getDeliveryId());
@@ -968,7 +964,7 @@ public class TripController {
         if (result.isPresent() && result.get() == ButtonType.OK) {
             String query = "DELETE FROM Depot WHERE depot_id = ?";
 
-            try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            try (Connection conn = DatabaseConfig.getConnection();
                  PreparedStatement pstmt = conn.prepareStatement(query)) {
 
                 pstmt.setInt(1, depot.getDepotId());
@@ -1080,7 +1076,7 @@ public class TripController {
     private void addDeliveryToDatabase(Delivery delivery) {
         String query = "INSERT INTO Delivery (origin, destination, description, delivery_status, delivery_date, client_id, vehicle_id) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setString(1, delivery.getOrigin());
@@ -1115,7 +1111,7 @@ public class TripController {
     private void addDepotToDatabase(Depot depot) {
         String query = "INSERT INTO Depot (depot_name, location) VALUES (?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setString(1, depot.getDepotName());
@@ -1141,7 +1137,7 @@ public class TripController {
     private void updateDepotInDatabase(Depot depot) {
         String query = "UPDATE Depot SET depot_name = ?, location = ? WHERE depot_id = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setString(1, depot.getDepotName());

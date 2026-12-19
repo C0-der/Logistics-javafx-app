@@ -67,10 +67,6 @@ public class ReportsController {
     private Integer selectedReportId = null;
     private String userRole;
 
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/ttlogisticsdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "N12v11a2j1";
-
     @FXML
     public void initialize() {
         // Initialize table columns
@@ -125,7 +121,7 @@ public class ReportsController {
     private void callTotalDeliveriesByDriverFunction(int driverId) {
         String query = "{? = CALL total_deliveries_by_driver(?)}";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              CallableStatement cstmt = conn.prepareCall(query)) {
 
             cstmt.registerOutParameter(1, Types.INTEGER);
@@ -156,7 +152,7 @@ public class ReportsController {
     private String getDriverName(int driverId) {
         String query = "SELECT full_name FROM Person WHERE person_id = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setInt(1, driverId);
@@ -192,7 +188,7 @@ public class ReportsController {
     private void callVehicleTotalMaintenanceFunction(int vehicleId) {
         String query = "{? = CALL vehicle_total_maintenance(?)}";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              CallableStatement cstmt = conn.prepareCall(query)) {
 
             cstmt.registerOutParameter(1, Types.DECIMAL);
@@ -226,7 +222,7 @@ public class ReportsController {
     private String getVehicleDetails(int vehicleId) {
         String query = "SELECT registration_number, vehicle_type, capacity FROM Vehicle WHERE vehicle_id = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setInt(1, vehicleId);
@@ -247,7 +243,7 @@ public class ReportsController {
         String query = "SELECT maintenance_id, maintenance_type, maintenance_date, cost FROM Maintenance WHERE vehicle_id = ? ORDER BY maintenance_date DESC";
         StringBuilder details = new StringBuilder();
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setInt(1, vehicleId);
@@ -307,7 +303,7 @@ public class ReportsController {
     private Integer getReportIdByNameAndDate(String name, LocalDate date) {
         String query = "SELECT report_id FROM Report WHERE name = ? AND date = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setString(1, name);
@@ -349,7 +345,7 @@ public class ReportsController {
     private void loadTotalVehicles() {
         String query = "SELECT COUNT(*) as total FROM Vehicle";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -375,7 +371,7 @@ public class ReportsController {
     private void loadTotalDrivers() {
         String query = "SELECT (SELECT COUNT(*) FROM FullTimeDriver) + (SELECT COUNT(*) FROM ContractDriver) as total";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -401,7 +397,7 @@ public class ReportsController {
     private void loadTotalDeliveries() {
         String query = "SELECT COUNT(*) as total FROM Delivery";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -427,7 +423,7 @@ public class ReportsController {
     private void loadTotalReports() {
         String query = "SELECT COUNT(*) as total FROM Report";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -453,7 +449,7 @@ public class ReportsController {
     private void loadTotalMaintenances() {
         String query = "SELECT COUNT(*) as total FROM Maintenance";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -479,7 +475,7 @@ public class ReportsController {
     private void loadReportsFromDatabase() {
         String query = "SELECT report_id, name, date, description FROM Report ORDER BY date DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -584,7 +580,7 @@ public class ReportsController {
     private void saveReportToDatabase(String reportName, LocalDate reportDate, String description) {
         String query = "INSERT INTO Report (name, date, description) VALUES (?, ?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setString(1, reportName);
@@ -622,7 +618,7 @@ public class ReportsController {
 
         String query = "UPDATE Report SET name = ?, date = ?, description = ? WHERE report_id = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setString(1, reportName);
@@ -663,7 +659,7 @@ public class ReportsController {
 
         String query = "DELETE FROM Report WHERE report_id = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setInt(1, selectedReportId);
@@ -729,7 +725,7 @@ public class ReportsController {
     private void handleViewActiveDeliveries(ActionEvent event) {
         String query = "SELECT * FROM Active_Deliveries_View ORDER BY delivery_date DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -766,7 +762,7 @@ public class ReportsController {
     private void handleViewDriverWorkload(ActionEvent event) {
         String query = "SELECT * FROM Driver_Workload_View ORDER BY number_of_deliveries DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -802,7 +798,7 @@ public class ReportsController {
     private void handleViewDeliveryLogs(ActionEvent event) {
         String query = "SELECT * FROM delivery_log ORDER BY log_date DESC LIMIT 50";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -838,7 +834,7 @@ public class ReportsController {
     private void handleViewCompletedDeliveries(ActionEvent event) {
         String query = "SELECT * FROM Delivery WHERE delivery_status = 'Completed' ORDER BY delivery_date DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -874,7 +870,7 @@ public class ReportsController {
     private void handleViewPendingDeliveries(ActionEvent event) {
         String query = "SELECT * FROM Delivery WHERE delivery_status IN ('Scheduled', 'In Transit', 'Delayed') ORDER BY delivery_date DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -911,7 +907,7 @@ public class ReportsController {
     private void handleViewVehicleMaintenance(ActionEvent event) {
         String query = "SELECT m.*, v.registration_number FROM Maintenance m JOIN Vehicle v ON m.vehicle_id = v.vehicle_id ORDER BY m.maintenance_date DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -948,7 +944,7 @@ public class ReportsController {
     private void handleViewDriverAssignment(ActionEvent event) {
         String query = "SELECT da.*, p.full_name FROM Driver_Assignment da JOIN Person p ON da.person_id = p.person_id ORDER BY da.assignment_id DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -986,7 +982,7 @@ public class ReportsController {
         String query = "SELECT d.depot_id, d.depot_name, d.location, COUNT(v.vehicle_id) as vehicle_count " +
                 "FROM Depot d LEFT JOIN Vehicle v ON d.depot_id = v.depot_id GROUP BY d.depot_id";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 

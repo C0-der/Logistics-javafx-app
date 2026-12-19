@@ -72,10 +72,6 @@ public class DriverController {
 
     private ObservableList<Driver> driversData = FXCollections.observableArrayList();
 
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/ttlogisticsdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "N12v11a2j1";
-
     @FXML
     public void initialize() {
         setupDriverTableColumns();
@@ -167,7 +163,7 @@ public class DriverController {
                         "JOIN ContractDriver cd ON p.person_id = cd.person_id " +
                         "ORDER BY full_name";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -282,7 +278,7 @@ public class DriverController {
         if (result.isPresent() && result.get() == ButtonType.OK) {
             Connection conn = null;
             try {
-                conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+                conn = DatabaseConfig.getConnection();
                 conn.setAutoCommit(false);
 
                 // Validate required fields
@@ -493,7 +489,7 @@ public class DriverController {
             // Call the stored procedure - using p_hours_worked as parameter name
             String callProcedure = "{CALL assign_driver_to_delivery(?, ?, ?, ?)}";
 
-            try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            try (Connection conn = DatabaseConfig.getConnection();
                  CallableStatement cstmt = conn.prepareCall(callProcedure)) {
 
                 cstmt.setInt(1, personId);
@@ -522,7 +518,7 @@ public class DriverController {
 
     private boolean deliveryExists(int deliveryId) {
         String query = "SELECT 1 FROM Delivery WHERE delivery_id = ?";
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
             pstmt.setInt(1, deliveryId);
             ResultSet rs = pstmt.executeQuery();
@@ -564,7 +560,7 @@ public class DriverController {
         grid.add(new Label("Date of Birth:"), 0, 3);
         grid.add(dobPicker, 1, 3);
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)) {
+        try (Connection conn = DatabaseConfig.getConnection()) {
             String loadQuery = "SELECT full_name, address, phone, date_of_birth FROM Person WHERE person_id = ?";
             try (PreparedStatement pstmt = conn.prepareStatement(loadQuery)) {
                 pstmt.setInt(1, personId);
@@ -588,7 +584,7 @@ public class DriverController {
         if (result.isPresent() && result.get() == ButtonType.OK) {
             String updateQuery = "UPDATE Person SET full_name = ?, address = ?, phone = ?, date_of_birth = ? WHERE person_id = ?";
 
-            try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            try (Connection conn = DatabaseConfig.getConnection();
                  PreparedStatement pstmt = conn.prepareStatement(updateQuery)) {
 
                 pstmt.setString(1, nameField.getText().trim());
@@ -627,7 +623,7 @@ public class DriverController {
 
             Connection conn = null;
             try {
-                conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+                conn = DatabaseConfig.getConnection();
                 conn.setAutoCommit(false);
 
                 // Delete from specific driver table first

@@ -37,11 +37,6 @@ public class LoginController {
     @FXML
     private Line line;
 
-    // Database connection parameters
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/ttlogisticsdb";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "N12v11a2j1";
-
     private String currentUserRole = null;
     private String currentUsername = null;
 
@@ -75,7 +70,7 @@ public class LoginController {
     private void authenticateUser(String username, String password) {
         String query = "SELECT user_id, username, password, role FROM users WHERE username = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setString(1, username);

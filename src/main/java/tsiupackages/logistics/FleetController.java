@@ -66,10 +66,6 @@ public class FleetController {
     private String userRole;
     private String userName;
 
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/ttlogisticsdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "N12v11a2j1";
-
     private ObservableList<Vehicle> vehiclesData = FXCollections.observableArrayList();
     private ObservableList<MaintenanceRecord> maintenanceData = FXCollections.observableArrayList();
 
@@ -285,7 +281,7 @@ public class FleetController {
     private void addVehicleToDatabase(Vehicle vehicle) {
         String query = "INSERT INTO Vehicle (registration_number, vehicle_type, capacity, purchase_date, depot_id) VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setString(1, vehicle.getRegistrationNumber());
@@ -349,7 +345,7 @@ public class FleetController {
     private void deleteVehicleFromDatabase(int vehicleId) {
         String query = "DELETE FROM Vehicle WHERE vehicle_id = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setInt(1, vehicleId);
@@ -377,7 +373,7 @@ public class FleetController {
         String query = "SELECT v.vehicle_id, v.registration_number, v.vehicle_type, v.capacity, v.purchase_date, v.depot_id " +
                 "FROM Vehicle v ORDER BY v.vehicle_id";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -415,7 +411,7 @@ public class FleetController {
 
         String query = "SELECT * FROM Maintenance ORDER BY maintenance_date DESC";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -519,7 +515,7 @@ public class FleetController {
     private void callRecordMaintenanceProcedure(MaintenanceData maintenance) {
         String call = "{CALL record_vehicle_maintenance(?, ?, ?, ?)}";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              CallableStatement cstmt = conn.prepareCall(call)) {
 
             cstmt.setInt(1, maintenance.vehicleId);
@@ -573,7 +569,7 @@ public class FleetController {
     private void retireVehicleInDatabase(int vehicleId) {
         String query = "DELETE FROM Vehicle WHERE vehicle_id = ?";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setInt(1, vehicleId);
