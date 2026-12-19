@@ -65,10 +65,10 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>tsiupackages.logistics/tsiupackages.logistics.HelloApplication</mainClass>
-                            <launcher>app</launcher>
-                            <jlinkZipName>app</jlinkZipName>
-                            <jlinkImageName>app</jlinkImageName>
+                            <mainClass>tsiupackages.logistics/tsiupackages.logistics.LogisticsApp</mainClass>
+                            <launcher>logisticsApp</launcher>
+                            <jlinkZipName>logisticsApp</jlinkZipName>
+                            <jlinkImageName>logisticsApp</jlinkImageName>
                             <noManPages>true</noManPages>
                             <stripDebug>true</stripDebug>
                             <noHeaderFiles>true</noHeaderFiles>

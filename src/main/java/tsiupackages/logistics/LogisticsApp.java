@@ -6,12 +6,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class LogisticsApp extends Application {
     @Override
     public void start(Stage stage) {
         try {
             // Make sure the FXML filename matches exactly
-            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Login Screen.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(LogisticsApp.class.getResource("Login Screen.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 800, 533);
             stage.setTitle("TT Logistics Company Co");
             stage.setScene(scene);
