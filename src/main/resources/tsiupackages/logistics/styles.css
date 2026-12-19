@@ -47,6 +47,18 @@
     -fx-text-fill: #243b53;
 }
 
+.app-icon {
+    -fx-fill: #0f766e;
+}
+
+.primary-button .app-icon {
+    -fx-fill: #ffffff;
+}
+
+.danger-button .app-icon {
+    -fx-fill: #b42318;
+}
+
 .muted-label {
     -fx-text-fill: #52677d;
 }

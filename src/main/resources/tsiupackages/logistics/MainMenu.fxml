@@ -8,6 +8,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
+<?import tsiupackages.logistics.SvgIcon?>
 
 <BorderPane prefHeight="780.0" prefWidth="1200.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.MainMenuController">
    <stylesheets><URL value="@styles.css" /></stylesheets>
@@ -19,8 +20,12 @@
          </VBox>
          <Region HBox.hgrow="ALWAYS" />
          <Label fx:id="welcomeLabel" styleClass="status-chip" text="Welcome" />
-         <Button fx:id="signoutButton" onAction="#handleSignout" styleClass="secondary-button" text="Sign out" />
-         <Button fx:id="exitButton" onAction="#handleExit" styleClass="danger-button" text="Exit" />
+         <Button fx:id="signoutButton" onAction="#handleSignout" styleClass="secondary-button" text="Sign out">
+            <graphic><SvgIcon icon="sign-out" /></graphic>
+         </Button>
+         <Button fx:id="exitButton" onAction="#handleExit" styleClass="danger-button" text="Exit">
+            <graphic><SvgIcon icon="close" /></graphic>
+         </Button>
       </HBox>
    </top>
    <center>
@@ -31,28 +36,48 @@
          </VBox>
          <TilePane alignment="TOP_LEFT" hgap="18.0" prefColumns="2" prefTileHeight="190.0" prefTileWidth="360.0" tileAlignment="TOP_LEFT" vgap="18.0">
             <VBox fx:id="fleetCard" spacing="12.0" styleClass="module-card">
-               <Label styleClass="section-title" text="Fleet management" />
+               <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <SvgIcon icon="fleet" scaleX="1.25" scaleY="1.25" />
+                  <Label styleClass="section-title" text="Fleet management" />
+               </HBox>
                <Label styleClass="muted-label" text="Review vehicles, capacity and maintenance activity." wrapText="true" />
                <Region VBox.vgrow="ALWAYS" />
-               <Button fx:id="fleetButton" onAction="#handleFleet" styleClass="primary-button" text="Open fleet" />
+               <Button fx:id="fleetButton" onAction="#handleFleet" styleClass="primary-button" text="Open fleet">
+                  <graphic><SvgIcon icon="fleet" /></graphic>
+               </Button>
             </VBox>
             <VBox fx:id="driversCard" spacing="12.0" styleClass="module-card">
-               <Label styleClass="section-title" text="Driver management" />
+               <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <SvgIcon icon="drivers" scaleX="1.25" scaleY="1.25" />
+                  <Label styleClass="section-title" text="Driver management" />
+               </HBox>
                <Label styleClass="muted-label" text="Maintain driver records and delivery assignments." wrapText="true" />
                <Region VBox.vgrow="ALWAYS" />
-               <Button fx:id="driversButton" onAction="#handleDrivers" styleClass="primary-button" text="Open drivers" />
+               <Button fx:id="driversButton" onAction="#handleDrivers" styleClass="primary-button" text="Open drivers">
+                  <graphic><SvgIcon icon="drivers" /></graphic>
+               </Button>
             </VBox>
             <VBox fx:id="tripsCard" spacing="12.0" styleClass="module-card">
-               <Label styleClass="section-title" text="Trips and deliveries" />
+               <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <SvgIcon icon="deliveries" scaleX="1.15" scaleY="1.15" />
+                  <Label styleClass="section-title" text="Trips and deliveries" />
+               </HBox>
                <Label styleClass="muted-label" text="Create deliveries, update status, assign drivers and manage depots." wrapText="true" />
                <Region VBox.vgrow="ALWAYS" />
-               <Button fx:id="tripsButton" onAction="#handleTrips" styleClass="primary-button" text="Open trips" />
+               <Button fx:id="tripsButton" onAction="#handleTrips" styleClass="primary-button" text="Open trips">
+                  <graphic><SvgIcon icon="deliveries" /></graphic>
+               </Button>
             </VBox>
             <VBox fx:id="reportsCard" spacing="12.0" styleClass="module-card">
-               <Label styleClass="section-title" text="Reports and analytics" />
+               <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <SvgIcon icon="reports" scaleX="1.25" scaleY="1.25" />
+                  <Label styleClass="section-title" text="Reports and analytics" />
+               </HBox>
                <Label styleClass="muted-label" text="Review operational totals, delivery history and maintenance costs." wrapText="true" />
                <Region VBox.vgrow="ALWAYS" />
-               <Button fx:id="reportsButton" onAction="#handleReports" styleClass="primary-button" text="Open reports" />
+               <Button fx:id="reportsButton" onAction="#handleReports" styleClass="primary-button" text="Open reports">
+                  <graphic><SvgIcon icon="reports" /></graphic>
+               </Button>
             </VBox>
          </TilePane>
       </VBox>

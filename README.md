@@ -79,13 +79,14 @@ Previously stored plain-text passwords remain usable: they are upgraded only aft
 - `src\main\java\tsiupackages\logistics\LogisticsApp.java` — kept the branded application entry point resizable and corrected the startup error text.
 - `src\main\java\tsiupackages\logistics\LoginController.java` — moved database authentication off the JavaFX UI thread, unified invalid-credential feedback, removed the success popup, and upgrades legacy passwords after successful authentication.
 - `src\main\java\tsiupackages\logistics\PasswordHasher.java` — added salted PBKDF2-HMAC-SHA256 password hashing and legacy-password verification.
+- `src\main\java\tsiupackages\logistics\SvgIcon.java` — added reusable JavaFX vector icons using built-in `SVGPath`, without adding an icon dependency.
 - `src\main\java\tsiupackages\logistics\MainMenuController.java` and `MainMenu.fxml` — added a role-aware operations dashboard, consistent user context, and deny-by-default navigation for unrecognized roles.
 - `src\main\java\tsiupackages\logistics\DriverController.java` and `Driver-Management.fxml` — refreshed the driver directory, filtering/sorting, and administrator-only write actions.
 - `src\main\java\tsiupackages\logistics\FleetController.java` and `Fleet-Management.fxml` — refreshed fleet and maintenance screens and restricted write actions to administrators.
 - `src\main\java\tsiupackages\logistics\TripController.java` and `Trip-Management.fxml` — refreshed delivery/depot workflows, improved dialog layouts, restricted workspace actions by role, and aligned delivery status choices with the database's `Completed` value.
 - `src\main\java\tsiupackages\logistics\ReportsController.java` and `Reports-Screen.fxml` — refreshed the reports dashboard and KPI display; report changes are administrator-only.
 - `src\main\resources\tsiupackages\logistics\Login Screen.fxml` — replaced the starter login layout with a branded sign-in form and inline status feedback.
-- `src\main\resources\tsiupackages\logistics\styles.css` — added shared colors, typography, cards, buttons, focus states, tables, and dialog styles.
+- `src\main\resources\tsiupackages\logistics\styles.css` — added shared colors, typography, cards, buttons, focus states, tables, dialog styles, and icon colors.
 - `src\test\java\tsiupackages\logistics\PasswordHasherTest.java` — added tests for correct/wrong passwords and legacy-password upgrade behavior.
 - Removed the seven tracked, unreferenced assets `Truck 1.jpg`, `driver2.jpeg`, `fleet.jpg`, `mainmenu2.jpg`, `reports1.jpg`, `trip2.jpg`, and `welcome page.jpg` from `src\main\resources\tsiupackages\logistics\images`.
 

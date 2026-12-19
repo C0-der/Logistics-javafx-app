@@ -8,18 +8,26 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
+<?import tsiupackages.logistics.SvgIcon?>
 
 <BorderPane prefHeight="780.0" prefWidth="1200.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.TripController">
    <stylesheets><URL value="@styles.css" /></stylesheets>
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="page-header">
          <VBox spacing="4.0">
-            <Label styleClass="page-title" text="Trips and deliveries" />
+            <HBox alignment="CENTER_LEFT" spacing="9.0">
+               <SvgIcon icon="deliveries" />
+               <Label styleClass="page-title" text="Trips and deliveries" />
+            </HBox>
             <Label styleClass="page-subtitle" text="Coordinate deliveries, driver assignments and depot records." />
          </VBox>
          <Region HBox.hgrow="ALWAYS" />
-         <Button fx:id="mainMenuButton" onAction="#handleMainMenuButton" styleClass="secondary-button" text="Dashboard" />
-         <Button fx:id="signOut" onAction="#handleSignOut" styleClass="secondary-button" text="Sign out" />
+         <Button fx:id="mainMenuButton" onAction="#handleMainMenuButton" styleClass="secondary-button" text="Dashboard">
+            <graphic><SvgIcon icon="dashboard" /></graphic>
+         </Button>
+         <Button fx:id="signOut" onAction="#handleSignOut" styleClass="secondary-button" text="Sign out">
+            <graphic><SvgIcon icon="sign-out" /></graphic>
+         </Button>
       </HBox>
    </top>
    <center>
@@ -30,16 +38,26 @@
          </VBox>
          <TilePane alignment="TOP_LEFT" hgap="18.0" prefColumns="2" prefTileHeight="210.0" prefTileWidth="420.0" tileAlignment="TOP_LEFT" vgap="18.0">
             <VBox spacing="14.0" styleClass="module-card">
-               <Label styleClass="section-title" text="Deliveries and driver assignments" />
+               <HBox alignment="CENTER_LEFT" spacing="9.0">
+                  <SvgIcon icon="deliveries" />
+                  <Label styleClass="section-title" text="Deliveries and driver assignments" />
+               </HBox>
                <Label styleClass="muted-label" text="Create deliveries, update operational status, assign drivers, view workload and review active jobs." wrapText="true" />
                <Region VBox.vgrow="ALWAYS" />
-               <Button fx:id="tripsButton" onAction="#handleTripsButton" styleClass="primary-button" text="Open delivery workspace" />
+               <Button fx:id="tripsButton" onAction="#handleTripsButton" styleClass="primary-button" text="Open delivery workspace">
+                  <graphic><SvgIcon icon="assignment" /></graphic>
+               </Button>
             </VBox>
             <VBox spacing="14.0" styleClass="module-card">
-               <Label styleClass="section-title" text="Depots" />
+               <HBox alignment="CENTER_LEFT" spacing="9.0">
+                  <SvgIcon icon="depot" />
+                  <Label styleClass="section-title" text="Depots" />
+               </HBox>
                <Label styleClass="muted-label" text="Maintain depot names and locations used for fleet organization." wrapText="true" />
                <Region VBox.vgrow="ALWAYS" />
-               <Button fx:id="depotsButton" onAction="#handleManageDepotButton" styleClass="secondary-button" text="Manage depots" />
+               <Button fx:id="depotsButton" onAction="#handleManageDepotButton" styleClass="secondary-button" text="Manage depots">
+                  <graphic><SvgIcon icon="depot" /></graphic>
+               </Button>
             </VBox>
          </TilePane>
          <VBox spacing="8.0" styleClass="app-card">

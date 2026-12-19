@@ -10,18 +10,26 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import tsiupackages.logistics.SvgIcon?>
 
 <BorderPane prefHeight="720.0" prefWidth="1120.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.DriverController">
    <stylesheets><URL value="@styles.css" /></stylesheets>
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="page-header">
          <VBox spacing="4.0">
-            <Label styleClass="page-title" text="Driver management" />
+            <HBox alignment="CENTER_LEFT" spacing="9.0">
+               <SvgIcon icon="drivers" />
+               <Label styleClass="page-title" text="Driver management" />
+            </HBox>
             <Label styleClass="page-subtitle" text="Maintain driver details and assign qualified drivers to deliveries." />
          </VBox>
          <Region HBox.hgrow="ALWAYS" />
-         <Button fx:id="mainMenuBtn" onAction="#handleMainMenuButton" styleClass="secondary-button" text="Dashboard" />
-         <Button fx:id="signOutBtn" onAction="#handleSignoutButton" styleClass="secondary-button" text="Sign out" />
+         <Button fx:id="mainMenuBtn" onAction="#handleMainMenuButton" styleClass="secondary-button" text="Dashboard">
+            <graphic><SvgIcon icon="dashboard" /></graphic>
+         </Button>
+         <Button fx:id="signOutBtn" onAction="#handleSignoutButton" styleClass="secondary-button" text="Sign out">
+            <graphic><SvgIcon icon="sign-out" /></graphic>
+         </Button>
       </HBox>
    </top>
    <center>
@@ -32,9 +40,14 @@
                <Label styleClass="muted-label" text="Select a row to update, delete or assign a driver." />
             </VBox>
             <Region HBox.hgrow="ALWAYS" />
+            <SvgIcon icon="search" />
             <TextField fx:id="searchField" accessibleText="Search driver directory" promptText="Search name, phone or type" prefWidth="260.0" />
-            <Button fx:id="showDriversBtn" onAction="#handleDriversButton" styleClass="secondary-button" text="Refresh" />
-            <Button fx:id="assignDeliveryBtn" onAction="#handleAssignButton" styleClass="primary-button" text="Assign delivery" />
+            <Button fx:id="showDriversBtn" onAction="#handleDriversButton" styleClass="secondary-button" text="Refresh">
+               <graphic><SvgIcon icon="refresh" /></graphic>
+            </Button>
+            <Button fx:id="assignDeliveryBtn" onAction="#handleAssignButton" styleClass="primary-button" text="Assign delivery">
+               <graphic><SvgIcon icon="assignment" /></graphic>
+            </Button>
          </HBox>
          <TableView fx:id="driversTable" VBox.vgrow="ALWAYS">
             <placeholder>
@@ -55,9 +68,15 @@
       <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="app-footer">
          <Label styleClass="muted-label" text="Driver records" />
          <Region HBox.hgrow="ALWAYS" />
-         <Button fx:id="addDriverBtn" onAction="#handleAddDriver" styleClass="primary-button" text="Add driver" />
-         <Button fx:id="updateDriverBtn" onAction="#handleUpdateDriver" styleClass="secondary-button" text="Edit selected" />
-         <Button fx:id="deleteDriverBtn" onAction="#handleDeleteDriver" styleClass="danger-button" text="Delete selected" />
+         <Button fx:id="addDriverBtn" onAction="#handleAddDriver" styleClass="primary-button" text="Add driver">
+            <graphic><SvgIcon icon="add" /></graphic>
+         </Button>
+         <Button fx:id="updateDriverBtn" onAction="#handleUpdateDriver" styleClass="secondary-button" text="Edit selected">
+            <graphic><SvgIcon icon="edit" /></graphic>
+         </Button>
+         <Button fx:id="deleteDriverBtn" onAction="#handleDeleteDriver" styleClass="danger-button" text="Delete selected">
+            <graphic><SvgIcon icon="delete" /></graphic>
+         </Button>
       </HBox>
    </bottom>
 </BorderPane>

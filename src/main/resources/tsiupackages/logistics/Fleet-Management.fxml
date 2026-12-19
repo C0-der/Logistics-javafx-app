@@ -9,18 +9,26 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import tsiupackages.logistics.SvgIcon?>
 
 <BorderPane prefHeight="800.0" prefWidth="1200.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.FleetController">
    <stylesheets><URL value="@styles.css" /></stylesheets>
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="page-header">
          <VBox spacing="4.0">
-            <Label fx:id="lbl1" styleClass="page-title" text="Fleet management" />
+            <HBox alignment="CENTER_LEFT" spacing="9.0">
+               <SvgIcon icon="fleet" />
+               <Label fx:id="lbl1" styleClass="page-title" text="Fleet management" />
+            </HBox>
             <Label styleClass="page-subtitle" text="Monitor vehicle details and keep maintenance records current." />
          </VBox>
          <Region HBox.hgrow="ALWAYS" />
-         <Button fx:id="mainMenuButton" onAction="#handleMainMenuButton" styleClass="secondary-button" text="Dashboard" />
-         <Button fx:id="signOutButton" onAction="#handleSignoutButton" styleClass="secondary-button" text="Sign out" />
+         <Button fx:id="mainMenuButton" onAction="#handleMainMenuButton" styleClass="secondary-button" text="Dashboard">
+            <graphic><SvgIcon icon="dashboard" /></graphic>
+         </Button>
+         <Button fx:id="signOutButton" onAction="#handleSignoutButton" styleClass="secondary-button" text="Sign out">
+            <graphic><SvgIcon icon="sign-out" /></graphic>
+         </Button>
       </HBox>
    </top>
    <center>
@@ -32,9 +40,15 @@
                   <Label styleClass="muted-label" text="Select a vehicle to delete or retire it." />
                </VBox>
                <Region HBox.hgrow="ALWAYS" />
-               <Button fx:id="addVehicleButton" onAction="#handleAddVehicle" styleClass="primary-button" text="Add vehicle" />
-               <Button fx:id="deleteVehicleButton" onAction="#handleDeleteVehicle" styleClass="danger-button" text="Delete selected" />
-               <Button fx:id="refreshVehiclesButton" onAction="#handleViewVehiclesButton" styleClass="secondary-button" text="Refresh" />
+               <Button fx:id="addVehicleButton" onAction="#handleAddVehicle" styleClass="primary-button" text="Add vehicle">
+                  <graphic><SvgIcon icon="add" /></graphic>
+               </Button>
+               <Button fx:id="deleteVehicleButton" onAction="#handleDeleteVehicle" styleClass="danger-button" text="Delete selected">
+                  <graphic><SvgIcon icon="delete" /></graphic>
+               </Button>
+               <Button fx:id="refreshVehiclesButton" onAction="#handleViewVehiclesButton" styleClass="secondary-button" text="Refresh">
+                  <graphic><SvgIcon icon="refresh" /></graphic>
+               </Button>
             </HBox>
             <TableView fx:id="vehiclesTable" VBox.vgrow="ALWAYS">
                <placeholder><Label styleClass="muted-label" text="No vehicles to display." /></placeholder>
@@ -55,9 +69,15 @@
                   <Label styleClass="muted-label" text="Review scheduled work and maintenance costs." />
                </VBox>
                <Region HBox.hgrow="ALWAYS" />
-               <Button fx:id="scheduleMaintenanceButton" onAction="#handleScheduleMaintenance" styleClass="primary-button" text="Schedule maintenance" />
-               <Button fx:id="retireVehicleButton" onAction="#handleRetireVehicle" styleClass="danger-button" text="Retire selected vehicle" />
-               <Button fx:id="refreshMaintenanceButton" onAction="#handleRefreshMaintenances" styleClass="secondary-button" text="Refresh" />
+               <Button fx:id="scheduleMaintenanceButton" onAction="#handleScheduleMaintenance" styleClass="primary-button" text="Schedule maintenance">
+                  <graphic><SvgIcon icon="maintenance" /></graphic>
+               </Button>
+               <Button fx:id="retireVehicleButton" onAction="#handleRetireVehicle" styleClass="danger-button" text="Retire selected vehicle">
+                  <graphic><SvgIcon icon="delete" /></graphic>
+               </Button>
+               <Button fx:id="refreshMaintenanceButton" onAction="#handleRefreshMaintenances" styleClass="secondary-button" text="Refresh">
+                  <graphic><SvgIcon icon="refresh" /></graphic>
+               </Button>
             </HBox>
             <TableView fx:id="maintenanceTable" VBox.vgrow="ALWAYS">
                <placeholder><Label styleClass="muted-label" text="No maintenance records to display." /></placeholder>
