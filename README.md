@@ -29,9 +29,9 @@ LogisticsApp is a JavaFX desktop application for managing drivers, vehicles, dep
 3. Create a least-privilege MySQL account for the app. In a MySQL administrator session, replace the example password and run:
 
    ```sql
-   CREATE USER 'logistics_app'@'localhost' IDENTIFIED BY 'REPLACE_WITH_A_UNIQUE_PASSWORD';
+   CREATE USER 'logistics_admin'@'localhost' IDENTIFIED BY 'REPLACE_WITH_A_UNIQUE_PASSWORD';
    GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE
-       ON logistics_db.* TO 'logistics_app'@'localhost';
+       ON logistics_db.* TO 'logistics_admin'@'localhost';
    ```
 
    Put the same account and password in `.env`. If MySQL is on another host, update the account host restriction and `DB_HOST` appropriately.

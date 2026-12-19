@@ -262,8 +262,8 @@ DELIMITER ;
 -- Create a dedicated MySQL account locally and grant it access to logistics_db.
 -- Set the same account name and password in .env; do not use a root account in the app.
 -- Example (replace the password before running):
--- CREATE USER 'logistics_app'@'localhost' IDENTIFIED BY 'replace-with-a-local-password';
--- GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE, SHOW VIEW ON logistics_db.* TO 'logistics_app'@'localhost';
+-- CREATE USER 'logistics_admin'@'localhost' IDENTIFIED BY 'replace-with-a-local-password';
+-- GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE, SHOW VIEW ON logistics_db.* TO 'logistics_admin'@'localhost';
 --
 -- The app has no user-registration screen. For local testing, add a dummy login:
 -- INSERT INTO users (username, password, role) VALUES ('admin', 'replace-with-a-local-password', 'admin');
