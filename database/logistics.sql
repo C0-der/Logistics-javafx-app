@@ -7,8 +7,8 @@ CREATE DATABASE IF NOT EXISTS logistics_db
 
 USE logistics_db;
 
--- LoginController currently compares stored passwords as plain text.
--- Use dummy local credentials only until password hashing is implemented.
+-- Legacy plain-text passwords are upgraded to PBKDF2 hashes after successful login.
+-- Provision only local/test credentials until an in-app user administration workflow is available.
 CREATE TABLE IF NOT EXISTS users (
     user_id INT NOT NULL AUTO_INCREMENT,
     username VARCHAR(80) NOT NULL,

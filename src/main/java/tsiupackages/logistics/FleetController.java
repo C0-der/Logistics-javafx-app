@@ -9,9 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.geometry.Insets;
 
@@ -22,16 +20,16 @@ import java.util.Optional;
 public class FleetController {
 
     @FXML
-    private ImageView img;
+    private Label lbl1;
 
     @FXML
-    private Label lbl1, lb2, lbl3, lbl4, lbl5, lbl6, lbl7, lbl8, lbl9;
+    private Button mainMenuButton, signOutButton;
 
     @FXML
-    private Pane pane1, pane2;
+    private Button addVehicleButton, deleteVehicleButton, refreshVehiclesButton;
 
     @FXML
-    private Button mainMenuButton, signOutButton, mainButton, vehicleButton;
+    private Button scheduleMaintenanceButton, refreshMaintenanceButton, retireVehicleButton;
 
     // Vehicles Table
     @FXML
@@ -73,7 +71,6 @@ public class FleetController {
     public void initialize() {
         setupVehicleTableColumns();
         setupMaintenanceTableColumns();
-        setupLabelHandlers();
         viewVehiclesFromDatabase();
         viewMaintenancesFromDatabase();
         applyRoleBasedAccess();
@@ -103,32 +100,15 @@ public class FleetController {
     }
 
     private void applyRoleBasedAccess() {
-        if (userRole == null) return;
-
-        switch (userRole.toLowerCase()) {
-            case "viewer":
-                if (lbl3 != null) { lbl3.setDisable(true); lbl3.setStyle("-fx-opacity: 0.5;"); }
-                if (lbl4 != null) { lbl4.setDisable(true); lbl4.setStyle("-fx-opacity: 0.5;"); }
-                if (lbl7 != null) { lbl7.setDisable(true); lbl7.setStyle("-fx-opacity: 0.5;"); }
-                if (lbl9 != null) { lbl9.setDisable(true); lbl9.setStyle("-fx-opacity: 0.5;"); }
-                if (mainButton != null) { mainButton.setDisable(true); mainButton.setStyle("-fx-opacity: 0.5;"); }
-                break;
-            case "inserter":
-                if (lbl4 != null) { lbl4.setDisable(true); lbl4.setStyle("-fx-opacity: 0.5;"); }
-                if (lbl9 != null) { lbl9.setDisable(true); lbl9.setStyle("-fx-opacity: 0.5;"); }
-                break;
-            case "admin":
-                break;
-        }
+        boolean administrator = isAdministrator();
+        addVehicleButton.setDisable(!administrator);
+        scheduleMaintenanceButton.setDisable(!administrator);
+        deleteVehicleButton.setDisable(!administrator);
+        retireVehicleButton.setDisable(!administrator);
     }
 
-    private void setupLabelHandlers() {
-        if (lbl3 != null) lbl3.setOnMouseClicked(event -> addNewVehicle());
-        if (lbl4 != null) lbl4.setOnMouseClicked(event -> deleteVehicle());
-        if (lbl5 != null) lbl5.setOnMouseClicked(event -> viewVehiclesFromDatabase());
-        if (lbl7 != null) lbl7.setOnMouseClicked(event -> scheduleMaintenance());
-        if (lbl8 != null) lbl8.setOnMouseClicked(event -> viewMaintenancesFromDatabase());
-        if (lbl9 != null) lbl9.setOnMouseClicked(event -> retireVehicle());
+    private boolean isAdministrator() {
+        return "admin".equalsIgnoreCase(userRole);
     }
 
     @FXML
@@ -158,7 +138,7 @@ public class FleetController {
         Optional<ButtonType> result = confirmAlert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("Login.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("Login Screen.fxml"));
                 Parent root = loader.load();
                 Stage stage = (Stage) signOutButton.getScene().getWindow();
                 stage.setScene(new Scene(root));
@@ -173,8 +153,8 @@ public class FleetController {
 
     @FXML
     private void handleMaintenancesButton(ActionEvent event) {
-        if ("viewer".equals(userRole)) {
-            showAlert("Access Denied", "Viewers cannot schedule maintenance.", Alert.AlertType.WARNING);
+        if (!isAdministrator()) {
+            showAlert("Access Denied", "Only administrators can schedule maintenance.", Alert.AlertType.WARNING);
             return;
         }
         scheduleMaintenance();
@@ -185,9 +165,34 @@ public class FleetController {
         viewVehiclesFromDatabase();
     }
 
+    @FXML
+    private void handleAddVehicle(ActionEvent event) {
+        addNewVehicle();
+    }
+
+    @FXML
+    private void handleDeleteVehicle(ActionEvent event) {
+        deleteVehicle();
+    }
+
+    @FXML
+    private void handleScheduleMaintenance(ActionEvent event) {
+        scheduleMaintenance();
+    }
+
+    @FXML
+    private void handleRefreshMaintenances(ActionEvent event) {
+        viewMaintenancesFromDatabase();
+    }
+
+    @FXML
+    private void handleRetireVehicle(ActionEvent event) {
+        retireVehicle();
+    }
+
     private void addNewVehicle() {
-        if ("viewer".equals(userRole)) {
-            showAlert("Access Denied", "Viewers cannot add vehicles.", Alert.AlertType.WARNING);
+        if (!isAdministrator()) {
+            showAlert("Access Denied", "Only administrators can add vehicles.", Alert.AlertType.WARNING);
             return;
         }
 
@@ -315,7 +320,7 @@ public class FleetController {
     }
 
     private void deleteVehicle() {
-        if (!"admin".equals(userRole)) {
+        if (!isAdministrator()) {
             showAlert("Access Denied", "Only administrators can delete vehicles.", Alert.AlertType.WARNING);
             return;
         }
@@ -437,8 +442,8 @@ public class FleetController {
     }
 
     private void scheduleMaintenance() {
-        if ("viewer".equals(userRole)) {
-            showAlert("Access Denied", "Viewers cannot schedule maintenance.", Alert.AlertType.WARNING);
+        if (!isAdministrator()) {
+            showAlert("Access Denied", "Only administrators can schedule maintenance.", Alert.AlertType.WARNING);
             return;
         }
 
@@ -539,7 +544,7 @@ public class FleetController {
     }
 
     private void retireVehicle() {
-        if (!"admin".equals(userRole)) {
+        if (!isAdministrator()) {
             showAlert("Access Denied", "Only administrators can retire vehicles.", Alert.AlertType.WARNING);
             return;
         }
@@ -594,10 +599,6 @@ public class FleetController {
         alert.setHeaderText(null);
         alert.setContentText(content);
         alert.showAndWait();
-    }
-
-    public void setUserRole(String userRole) {
-        this.userRole = userRole;
     }
 
     // Vehicle Model Class

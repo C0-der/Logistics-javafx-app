@@ -9,7 +9,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 import java.sql.*;
@@ -19,13 +18,10 @@ import java.util.Optional;
 public class ReportsController {
 
     @FXML
-    private ImageView img1;
-
-    @FXML
     private Label lbl1, lbl2, lbl3, lbl4, lbl5, lbl6, lbl7, lbl8, lbl9, lbl10;
 
     @FXML
-    private ListView<String> lv1, lv2, lv3, lv4, lv5;
+    private Label lv1, lv2, lv3, lv4, lv5;
 
     @FXML
     private TableView<Report> reportTable;
@@ -66,6 +62,7 @@ public class ReportsController {
     private Report selectedReport = null;
     private Integer selectedReportId = null;
     private String userRole;
+    private String userName;
 
     @FXML
     public void initialize() {
@@ -351,19 +348,13 @@ public class ReportsController {
 
             if (rs.next()) {
                 int total = rs.getInt("total");
-                if (lv1 != null) {
-                    lv1.getItems().clear();
-                    lv1.getItems().add(String.valueOf(total));
-                    lv1.getItems().add("Vehicles");
-                }
+                if (lv1 != null) lv1.setText(String.valueOf(total));
             }
 
         } catch (SQLException e) {
             e.printStackTrace();
             if (lv1 != null) {
-                lv1.getItems().clear();
-                lv1.getItems().add("Error");
-                lv1.getItems().add("Loading...");
+                lv1.setText("Unavailable");
             }
         }
     }
@@ -377,19 +368,13 @@ public class ReportsController {
 
             if (rs.next()) {
                 int total = rs.getInt("total");
-                if (lv2 != null) {
-                    lv2.getItems().clear();
-                    lv2.getItems().add(String.valueOf(total));
-                    lv2.getItems().add("Drivers");
-                }
+                if (lv2 != null) lv2.setText(String.valueOf(total));
             }
 
         } catch (SQLException e) {
             e.printStackTrace();
             if (lv2 != null) {
-                lv2.getItems().clear();
-                lv2.getItems().add("Error");
-                lv2.getItems().add("Loading...");
+                lv2.setText("Unavailable");
             }
         }
     }
@@ -403,19 +388,13 @@ public class ReportsController {
 
             if (rs.next()) {
                 int total = rs.getInt("total");
-                if (lv3 != null) {
-                    lv3.getItems().clear();
-                    lv3.getItems().add(String.valueOf(total));
-                    lv3.getItems().add("Deliveries");
-                }
+                if (lv3 != null) lv3.setText(String.valueOf(total));
             }
 
         } catch (SQLException e) {
             e.printStackTrace();
             if (lv3 != null) {
-                lv3.getItems().clear();
-                lv3.getItems().add("Error");
-                lv3.getItems().add("Loading...");
+                lv3.setText("Unavailable");
             }
         }
     }
@@ -429,19 +408,13 @@ public class ReportsController {
 
             if (rs.next()) {
                 int total = rs.getInt("total");
-                if (lv4 != null) {
-                    lv4.getItems().clear();
-                    lv4.getItems().add(String.valueOf(total));
-                    lv4.getItems().add("Reports");
-                }
+                if (lv4 != null) lv4.setText(String.valueOf(total));
             }
 
         } catch (SQLException e) {
             e.printStackTrace();
             if (lv4 != null) {
-                lv4.getItems().clear();
-                lv4.getItems().add("Error");
-                lv4.getItems().add("Loading...");
+                lv4.setText("Unavailable");
             }
         }
     }
@@ -455,19 +428,13 @@ public class ReportsController {
 
             if (rs.next()) {
                 int total = rs.getInt("total");
-                if (lv5 != null) {
-                    lv5.getItems().clear();
-                    lv5.getItems().add(String.valueOf(total));
-                    lv5.getItems().add("Maintenances");
-                }
+                if (lv5 != null) lv5.setText(String.valueOf(total));
             }
 
         } catch (SQLException e) {
             e.printStackTrace();
             if (lv5 != null) {
-                lv5.getItems().clear();
-                lv5.getItems().add("Error");
-                lv5.getItems().add("Loading...");
+                lv5.setText("Unavailable");
             }
         }
     }
@@ -1051,7 +1018,7 @@ public class ReportsController {
             Parent root = loader.load();
 
             MainMenuController mainMenuController = loader.getController();
-            mainMenuController.setUserRole(userRole, "");
+            mainMenuController.setUserRole(userRole, userName);
 
             Stage stage = (Stage) mainMenuButton.getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -1085,9 +1052,10 @@ public class ReportsController {
         }
     }
 
-    public void setUserRole(String role) {
+    public void setUserRole(String role, String userName) {
         this.userRole = role;
-        if ("viewer".equalsIgnoreCase(role)) {
+        this.userName = userName;
+        if (!"admin".equalsIgnoreCase(role)) {
             if (sendButton != null) sendButton.setDisable(true);
             if (updateButton != null) updateButton.setDisable(true);
             if (deleteButton != null) deleteButton.setDisable(true);

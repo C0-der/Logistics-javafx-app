@@ -9,12 +9,15 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.geometry.Insets;
 
+import java.net.URL;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -22,43 +25,33 @@ import java.util.Optional;
 public class TripController {
 
     @FXML
-    private ImageView img;
-
-    @FXML
-    private ListView<String> listview;
-
-    @FXML
-    private Label lbl1, lbl2, lbl3, lbl4, lbl5, lbl6, lbl7;
-
-    @FXML
-    private Button mainMenuButton, signOut, tripsButton;
+    private Button mainMenuButton, signOut, tripsButton, depotsButton;
 
     private ObservableList<Delivery> deliveryList = FXCollections.observableArrayList();
     private ObservableList<Depot> depotList = FXCollections.observableArrayList();
     private ObservableList<DriverAssignment> assignmentList = FXCollections.observableArrayList();
 
     @FXML
-    public void initialize() {
-        listview.setOnMouseClicked(event -> {
-            String selected = listview.getSelectionModel().getSelectedItem();
-            if (selected != null && selected.equals("Click 'Manage Trips' to view and manage deliveries")) {
-                showTripManagementDialog();
-            }
-        });
-    }
-
-    @FXML
     private void handleTripsButton(ActionEvent event) {
+        if (!canManageTrips()) {
+            showAlert("Access denied", "Your account cannot manage deliveries.", Alert.AlertType.WARNING);
+            return;
+        }
         showTripManagementDialog();
     }
 
     @FXML
     private void handleManageDepotButton(ActionEvent event) {
+        if (!canManageTrips()) {
+            showAlert("Access denied", "Your account cannot manage depots.", Alert.AlertType.WARNING);
+            return;
+        }
         showDepotManagementDialog();
     }
 
     private void showDepotManagementDialog() {
         Dialog<ButtonType> dialog = new Dialog<>();
+        applyDialogStyles(dialog);
         dialog.setTitle("Depot Management");
         dialog.setHeaderText("Manage Depots");
 
@@ -66,6 +59,7 @@ public class TripController {
         dialog.getDialogPane().setContent(depotPane);
         dialog.getDialogPane().setPrefWidth(800);
         dialog.getDialogPane().setPrefHeight(600);
+        dialog.setResizable(true);
 
         ButtonType closeButton = new ButtonType("Close", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialog.getDialogPane().getButtonTypes().add(closeButton);
@@ -77,9 +71,12 @@ public class TripController {
     private void handleMainMenuButton(ActionEvent event) {
         try {
             Stage stage = (Stage) mainMenuButton.getScene().getWindow();
-            Parent root = FXMLLoader.load(getClass().getResource("MainMenu.fxml"));
-            stage.setScene(new Scene(root));
-            stage.setTitle("Main Menu");
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("MainMenu.fxml"));
+            Parent root = loader.load();
+            MainMenuController controller = loader.getController();
+            controller.setUserRole(userRole, userName);
+            stage.setScene(new Scene(root, 1200, 780));
+            stage.setTitle("LogisticsApp - Operations");
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
@@ -127,11 +124,13 @@ public class TripController {
         tabPane.getTabs().addAll(deliveryTab, assignmentTab, depotTab);
 
         Dialog<ButtonType> dialog = new Dialog<>();
+        applyDialogStyles(dialog);
         dialog.setTitle("Trip Management System");
         dialog.setHeaderText("Manage Deliveries, Driver Assignments, and Depots");
         dialog.getDialogPane().setContent(tabPane);
         dialog.getDialogPane().setPrefWidth(1000);
         dialog.getDialogPane().setPrefHeight(750);
+        dialog.setResizable(true);
 
         ButtonType closeButton = new ButtonType("Close", ButtonBar.ButtonData.CANCEL_CLOSE);
         dialog.getDialogPane().getButtonTypes().add(closeButton);
@@ -139,59 +138,48 @@ public class TripController {
         dialog.showAndWait();
     }
 
+    private void applyDialogStyles(Dialog<?> dialog) {
+        URL stylesheet = getClass().getResource("styles.css");
+        if (stylesheet == null) {
+            throw new IllegalStateException("Could not find styles.css.");
+        }
+        dialog.getDialogPane().getStylesheets().add(stylesheet.toExternalForm());
+    }
+
     private Pane createDeliveryManagementPane() {
-        Pane pane = new Pane();
-        pane.setPrefSize(980, 650);
+        VBox pane = new VBox(12);
+        pane.setPadding(new Insets(16));
 
         TableView<Delivery> tableView = createDeliveryTableView();
-        tableView.setLayoutX(10);
-        tableView.setLayoutY(10);
-        tableView.setPrefSize(960, 450);
+        tableView.setPrefHeight(450);
+        VBox.setVgrow(tableView, Priority.ALWAYS);
 
         Button addBtn = new Button("Add Delivery");
-        addBtn.setLayoutX(10);
-        addBtn.setLayoutY(470);
-        addBtn.setPrefWidth(120);
-        addBtn.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
+        addBtn.getStyleClass().add("primary-button");
 
         Button editBtn = new Button("Update Status");
-        editBtn.setLayoutX(140);
-        editBtn.setLayoutY(470);
-        editBtn.setPrefWidth(120);
-        editBtn.setStyle("-fx-background-color: #2196F3; -fx-text-fill: white;");
+        editBtn.getStyleClass().add("secondary-button");
 
         Button cancelBtn = new Button("Cancel Delivery");
-        cancelBtn.setLayoutX(270);
-        cancelBtn.setLayoutY(470);
-        cancelBtn.setPrefWidth(120);
-        cancelBtn.setStyle("-fx-background-color: #FF9800; -fx-text-fill: white;");
+        cancelBtn.getStyleClass().add("secondary-button");
 
         Button deleteBtn = new Button("Delete Delivery");
-        deleteBtn.setLayoutX(400);
-        deleteBtn.setLayoutY(470);
-        deleteBtn.setPrefWidth(120);
-        deleteBtn.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
+        deleteBtn.getStyleClass().add("danger-button");
 
         Button refreshBtn = new Button("Refresh");
-        refreshBtn.setLayoutX(530);
-        refreshBtn.setLayoutY(470);
-        refreshBtn.setPrefWidth(120);
+        refreshBtn.getStyleClass().add("secondary-button");
 
         Label filterLabel = new Label("Filter by Status:");
-        filterLabel.setLayoutX(10);
-        filterLabel.setLayoutY(510);
-
         ComboBox<String> statusFilter = new ComboBox<>();
-        statusFilter.getItems().addAll("All", "Scheduled", "In Transit", "Delivered", "Cancelled", "Delayed");
+        statusFilter.getItems().addAll("All", "Scheduled", "In Transit", "Completed", "Cancelled", "Delayed");
         statusFilter.setValue("All");
-        statusFilter.setLayoutX(120);
-        statusFilter.setLayoutY(505);
-        statusFilter.setPrefWidth(150);
 
         Button applyFilterBtn = new Button("Apply Filter");
-        applyFilterBtn.setLayoutX(280);
-        applyFilterBtn.setLayoutY(505);
-        applyFilterBtn.setPrefWidth(100);
+        applyFilterBtn.getStyleClass().add("secondary-button");
+        HBox filters = new HBox(10, filterLabel, statusFilter, applyFilterBtn);
+        filters.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        HBox actions = new HBox(8, addBtn, editBtn, cancelBtn, deleteBtn, refreshBtn);
+        actions.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
 
         loadDeliveriesIntoTable(tableView, null);
 
@@ -223,19 +211,18 @@ public class TripController {
         refreshBtn.setOnAction(e -> loadDeliveriesIntoTable(tableView, statusFilter.getValue().equals("All") ? null : statusFilter.getValue()));
         applyFilterBtn.setOnAction(e -> loadDeliveriesIntoTable(tableView, statusFilter.getValue().equals("All") ? null : statusFilter.getValue()));
 
-        pane.getChildren().addAll(tableView, addBtn, editBtn, cancelBtn, deleteBtn, refreshBtn, filterLabel, statusFilter, applyFilterBtn);
+        pane.getChildren().addAll(filters, tableView, actions);
 
         return pane;
     }
 
     private Pane createDriverAssignmentPane() {
-        Pane pane = new Pane();
-        pane.setPrefSize(980, 650);
+        VBox pane = new VBox(12);
+        pane.setPadding(new Insets(16));
 
         TableView<DriverAssignment> tableView = new TableView<>();
-        tableView.setLayoutX(10);
-        tableView.setLayoutY(10);
-        tableView.setPrefSize(960, 450);
+        tableView.setPrefHeight(450);
+        VBox.setVgrow(tableView, Priority.ALWAYS);
 
         TableColumn<DriverAssignment, Integer> assignmentIdCol = new TableColumn<>("Assignment ID");
         assignmentIdCol.setCellValueFactory(new PropertyValueFactory<>("assignmentId"));
@@ -264,25 +251,16 @@ public class TripController {
         tableView.getColumns().addAll(assignmentIdCol, personIdCol, driverNameCol, deliveryIdCol, roleCol, hoursWorkedCol);
 
         Button assignBtn = new Button("Assign Driver");
-        assignBtn.setLayoutX(10);
-        assignBtn.setLayoutY(470);
-        assignBtn.setPrefWidth(150);
-        assignBtn.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
+        assignBtn.getStyleClass().add("primary-button");
 
         Button refreshBtn = new Button("Refresh");
-        refreshBtn.setLayoutX(170);
-        refreshBtn.setLayoutY(470);
-        refreshBtn.setPrefWidth(150);
+        refreshBtn.getStyleClass().add("secondary-button");
 
         Button viewWorkloadBtn = new Button("View Workload");
-        viewWorkloadBtn.setLayoutX(330);
-        viewWorkloadBtn.setLayoutY(470);
-        viewWorkloadBtn.setPrefWidth(150);
+        viewWorkloadBtn.getStyleClass().add("secondary-button");
 
         Button viewActiveDeliveriesBtn = new Button("Active Deliveries");
-        viewActiveDeliveriesBtn.setLayoutX(490);
-        viewActiveDeliveriesBtn.setLayoutY(470);
-        viewActiveDeliveriesBtn.setPrefWidth(150);
+        viewActiveDeliveriesBtn.getStyleClass().add("secondary-button");
 
         loadDriverAssignmentsIntoTable(tableView);
         assignBtn.setOnAction(e -> showAssignDriverDialog(tableView));
@@ -290,42 +268,32 @@ public class TripController {
         viewWorkloadBtn.setOnAction(e -> showDriverWorkloadView());
         viewActiveDeliveriesBtn.setOnAction(e -> showActiveDeliveriesView());
 
-        pane.getChildren().addAll(tableView, assignBtn, refreshBtn, viewWorkloadBtn, viewActiveDeliveriesBtn);
+        HBox actions = new HBox(8, assignBtn, refreshBtn, viewWorkloadBtn, viewActiveDeliveriesBtn);
+        actions.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        pane.getChildren().addAll(tableView, actions);
 
         return pane;
     }
 
     private Pane createDepotManagementPane() {
-        Pane pane = new Pane();
-        pane.setPrefSize(980, 650);
+        VBox pane = new VBox(12);
+        pane.setPadding(new Insets(16));
 
         TableView<Depot> tableView = createDepotTableView();
-        tableView.setLayoutX(10);
-        tableView.setLayoutY(10);
-        tableView.setPrefSize(960, 450);
+        tableView.setPrefHeight(450);
+        VBox.setVgrow(tableView, Priority.ALWAYS);
 
         Button addBtn = new Button("Add Depot");
-        addBtn.setLayoutX(10);
-        addBtn.setLayoutY(470);
-        addBtn.setPrefWidth(120);
-        addBtn.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
+        addBtn.getStyleClass().add("primary-button");
 
         Button editBtn = new Button("Edit Depot");
-        editBtn.setLayoutX(140);
-        editBtn.setLayoutY(470);
-        editBtn.setPrefWidth(120);
-        editBtn.setStyle("-fx-background-color: #2196F3; -fx-text-fill: white;");
+        editBtn.getStyleClass().add("secondary-button");
 
         Button deleteBtn = new Button("Delete Depot");
-        deleteBtn.setLayoutX(270);
-        deleteBtn.setLayoutY(470);
-        deleteBtn.setPrefWidth(120);
-        deleteBtn.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
+        deleteBtn.getStyleClass().add("danger-button");
 
         Button refreshBtn = new Button("Refresh");
-        refreshBtn.setLayoutX(400);
-        refreshBtn.setLayoutY(470);
-        refreshBtn.setPrefWidth(120);
+        refreshBtn.getStyleClass().add("secondary-button");
 
         loadDepotsIntoTable(tableView);
 
@@ -348,7 +316,9 @@ public class TripController {
         });
         refreshBtn.setOnAction(e -> loadDepotsIntoTable(tableView));
 
-        pane.getChildren().addAll(tableView, addBtn, editBtn, deleteBtn, refreshBtn);
+        HBox actions = new HBox(8, addBtn, editBtn, deleteBtn, refreshBtn);
+        actions.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        pane.getChildren().addAll(tableView, actions);
 
         return pane;
     }
@@ -794,7 +764,7 @@ public class TripController {
         grid.setPadding(new Insets(20));
 
         ComboBox<String> statusCombo = new ComboBox<>();
-        statusCombo.getItems().addAll("Scheduled", "In Transit", "Delivered", "Cancelled", "Delayed");
+        statusCombo.getItems().addAll("Scheduled", "In Transit", "Completed", "Cancelled", "Delayed");
         statusCombo.setValue(delivery.getDeliveryStatus());
 
         grid.add(new Label("New Status:"), 0, 0);
@@ -994,7 +964,7 @@ public class TripController {
         descriptionArea.setPrefWidth(300);
 
         ComboBox<String> statusCombo = new ComboBox<>();
-        statusCombo.getItems().addAll("Scheduled", "In Transit", "Delivered", "Cancelled", "Delayed");
+        statusCombo.getItems().addAll("Scheduled", "In Transit", "Completed", "Cancelled", "Delayed");
         statusCombo.setValue("Scheduled");
 
         DatePicker datePicker = new DatePicker();
@@ -1179,8 +1149,19 @@ public class TripController {
         alert.showAndWait();
     }
 
-    public void setUserRole(String userRole) {
-        // Role-based access can be implemented here if needed
+    private String userRole;
+    private String userName;
+
+    public void setUserRole(String userRole, String userName) {
+        this.userRole = userRole;
+        this.userName = userName;
+        boolean canManage = canManageTrips();
+        tripsButton.setDisable(!canManage);
+        depotsButton.setDisable(!canManage);
+    }
+
+    private boolean canManageTrips() {
+        return "admin".equalsIgnoreCase(userRole) || "inserter".equalsIgnoreCase(userRole);
     }
 
     // ==================== MODEL CLASSES ====================

@@ -2,6 +2,8 @@ package tsiupackages.logistics;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,7 +11,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import javafx.geometry.Insets;
@@ -18,15 +19,6 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 public class DriverController {
-
-    @FXML
-    private ImageView img;
-
-    @FXML
-    private Label lbl1;
-
-    @FXML
-    private Label updateLabel;
 
     @FXML
     private Button showDriversBtn;
@@ -70,12 +62,31 @@ public class DriverController {
     @FXML
     private TableColumn<Driver, String> dobCol;
 
+    @FXML
+    private TextField searchField;
+
     private ObservableList<Driver> driversData = FXCollections.observableArrayList();
+    private FilteredList<Driver> filteredDrivers;
+    private String userRole;
+    private String userName;
 
     @FXML
     public void initialize() {
         setupDriverTableColumns();
+        filteredDrivers = new FilteredList<>(driversData, driver -> true);
+        SortedList<Driver> sortedDrivers = new SortedList<>(filteredDrivers);
+        sortedDrivers.comparatorProperty().bind(driversTable.comparatorProperty());
+        driversTable.setItems(sortedDrivers);
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> filterDrivers(newValue));
         showDriversInTableView();
+    }
+
+    private void filterDrivers(String query) {
+        String filter = query == null ? "" : query.trim().toLowerCase(java.util.Locale.ROOT);
+        filteredDrivers.setPredicate(driver -> filter.isEmpty()
+                || driver.getFullName().toLowerCase(java.util.Locale.ROOT).contains(filter)
+                || driver.getPhone().toLowerCase(java.util.Locale.ROOT).contains(filter)
+                || driver.getDriverType().toLowerCase(java.util.Locale.ROOT).contains(filter));
     }
 
     private void setupDriverTableColumns() {
@@ -100,10 +111,13 @@ public class DriverController {
     @FXML
     private void handleMainMenuButton(ActionEvent event) {
         try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("MainMenu.fxml"));
+            Parent root = loader.load();
+            MainMenuController controller = loader.getController();
+            controller.setUserRole(userRole, userName);
             Stage stage = (Stage) mainMenuBtn.getScene().getWindow();
-            Parent root = FXMLLoader.load(getClass().getResource("MainMenu.fxml"));
-            stage.setScene(new Scene(root));
-            stage.setTitle("Main Menu");
+            stage.setScene(new Scene(root, 1200, 780));
+            stage.setTitle("LogisticsApp - Operations");
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
@@ -124,7 +138,7 @@ public class DriverController {
                 Stage stage = (Stage) signOutBtn.getScene().getWindow();
                 Parent root = FXMLLoader.load(getClass().getResource("Login Screen.fxml"));
                 stage.setScene(new Scene(root));
-                stage.setTitle("Login");
+                stage.setTitle("LogisticsApp - Sign in");
                 stage.show();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -177,12 +191,6 @@ public class DriverController {
                         rs.getDate("date_of_birth") != null ? rs.getDate("date_of_birth").toLocalDate().toString() : ""
                 );
                 driversData.add(driver);
-            }
-
-            driversTable.setItems(driversData);
-
-            if (driversData.isEmpty()) {
-                showAlert("Information", "No drivers found in the database.", Alert.AlertType.INFORMATION);
             }
 
         } catch (SQLException e) {
@@ -676,13 +684,14 @@ public class DriverController {
         alert.showAndWait();
     }
 
-    public void setUserRole(String userRole) {
-        if ("Viewer".equals(userRole)) {
-            assignDeliveryBtn.setDisable(true);
-            addDriverBtn.setDisable(true);
-            updateDriverBtn.setDisable(true);
-            deleteDriverBtn.setDisable(true);
-        }
+    public void setUserRole(String userRole, String userName) {
+        this.userRole = userRole;
+        this.userName = userName;
+        boolean readOnly = !"admin".equalsIgnoreCase(userRole);
+        assignDeliveryBtn.setDisable(readOnly);
+        addDriverBtn.setDisable(readOnly);
+        updateDriverBtn.setDisable(readOnly);
+        deleteDriverBtn.setDisable(readOnly);
     }
 
     // Driver Model Class

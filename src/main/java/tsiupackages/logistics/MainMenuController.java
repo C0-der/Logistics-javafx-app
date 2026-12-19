@@ -10,8 +10,11 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+
 import java.io.IOException;
+import java.util.Locale;
 import java.util.Optional;
 
 public class MainMenuController {
@@ -37,6 +40,9 @@ public class MainMenuController {
     @FXML
     private Label welcomeLabel;
 
+    @FXML
+    private VBox fleetCard, driversCard, tripsCard, reportsCard;
+
     private String userRole;
     private String userName;
 
@@ -46,46 +52,44 @@ public class MainMenuController {
         configureButtonsByRole();
         if (welcomeLabel != null) {
             String displayRole = role != null ? role.toUpperCase() : "GUEST";
-            welcomeLabel.setText("Welcome, " + name + " (" + displayRole + ")");
+            welcomeLabel.setText("Welcome, " + (name == null ? "User" : name) + "  ·  " + displayRole);
         }
     }
 
     private void configureButtonsByRole() {
-        if (userRole == null) return;
-
-        switch (userRole.toLowerCase()) {
+        String role = userRole == null ? "" : userRole.toLowerCase(Locale.ROOT);
+        switch (role) {
             case "viewer":
-                // Viewer: Can view Fleet, Drivers, Reports - Cannot access Trips
-                if (fleetButton != null) fleetButton.setVisible(true);
-                if (driversButton != null) driversButton.setVisible(true);
-                if (tripsButton != null) tripsButton.setVisible(false);
-                if (reportsButton != null) reportsButton.setVisible(true);
+                setModuleAvailable(fleetCard, fleetButton, true);
+                setModuleAvailable(driversCard, driversButton, true);
+                setModuleAvailable(tripsCard, tripsButton, false);
+                setModuleAvailable(reportsCard, reportsButton, true);
                 break;
-
             case "inserter":
-                // Inserter: Can only access Trips
-                if (fleetButton != null) fleetButton.setVisible(false);
-                if (driversButton != null) driversButton.setVisible(false);
-                if (tripsButton != null) tripsButton.setVisible(true);
-                if (reportsButton != null) reportsButton.setVisible(false);
+                setModuleAvailable(fleetCard, fleetButton, false);
+                setModuleAvailable(driversCard, driversButton, false);
+                setModuleAvailable(tripsCard, tripsButton, true);
+                setModuleAvailable(reportsCard, reportsButton, false);
                 break;
-
             case "admin":
-                // Admin: Full access to everything
-                if (fleetButton != null) fleetButton.setVisible(true);
-                if (driversButton != null) driversButton.setVisible(true);
-                if (tripsButton != null) tripsButton.setVisible(true);
-                if (reportsButton != null) reportsButton.setVisible(true);
+                setModuleAvailable(fleetCard, fleetButton, true);
+                setModuleAvailable(driversCard, driversButton, true);
+                setModuleAvailable(tripsCard, tripsButton, true);
+                setModuleAvailable(reportsCard, reportsButton, true);
                 break;
-
             default:
-                // Default: Show only Drivers if role unknown
-                if (fleetButton != null) fleetButton.setVisible(false);
-                if (driversButton != null) driversButton.setVisible(true);
-                if (tripsButton != null) tripsButton.setVisible(false);
-                if (reportsButton != null) reportsButton.setVisible(false);
+                setModuleAvailable(fleetCard, fleetButton, false);
+                setModuleAvailable(driversCard, driversButton, false);
+                setModuleAvailable(tripsCard, tripsButton, false);
+                setModuleAvailable(reportsCard, reportsButton, false);
                 break;
         }
+    }
+
+    private void setModuleAvailable(VBox card, Button button, boolean available) {
+        card.setVisible(available);
+        card.setManaged(available);
+        button.setDisable(!available);
     }
 
     @FXML
@@ -121,7 +125,7 @@ public class MainMenuController {
                 Stage stage = (Stage) signoutButton.getScene().getWindow();
                 Parent root = FXMLLoader.load(getClass().getResource("Login Screen.fxml"));
                 stage.setScene(new Scene(root));
-                stage.setTitle("Login - TT Logistics");
+                stage.setTitle("LogisticsApp - Sign in");
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
@@ -152,7 +156,7 @@ public class MainMenuController {
             switch (fxmlFile) {
                 case "Driver-Management.fxml":
                     DriverController driverController = loader.getController();
-                    driverController.setUserRole(userRole);
+                    driverController.setUserRole(userRole, userName);
                     break;
 
                 case "Fleet-Management.fxml":
@@ -162,12 +166,12 @@ public class MainMenuController {
 
                 case "Trip-Management.fxml":
                     TripController tripController = loader.getController();
-                    tripController.setUserRole(userRole);
+                    tripController.setUserRole(userRole, userName);
                     break;
 
                 case "Reports-Screen.fxml":
                     ReportsController reportsController = loader.getController();
-                    reportsController.setUserRole(userRole);
+                    reportsController.setUserRole(userRole, userName);
                     break;
 
                 default:
@@ -176,9 +180,10 @@ public class MainMenuController {
             }
 
             Stage stage = (Stage) signoutButton.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle(title + " - TT Logistics");
-            stage.setMaximized(false);
+            stage.setScene(new Scene(root, 1200, 780));
+            stage.setTitle("LogisticsApp - " + title);
+            stage.setMinWidth(980);
+            stage.setMinHeight(680);
             stage.setResizable(true);
             stage.show();
 

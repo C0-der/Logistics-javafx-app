@@ -1,53 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="300.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.DriverController">
-   <children>
-      <Pane prefHeight="483.0" prefWidth="800.0" />
-      <ImageView fx:id="img" fitHeight="508.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@images/driver2.jpeg" />
-         </image>
-      </ImageView>
-      <Label fx:id="lbl1" layoutX="13.0" layoutY="5.0" text="Driver Management Screen">
-         <font>
-            <Font size="33.0" />
-         </font>
-      </Label>
-      <Label fx:id="updateLabel" layoutX="325.0" layoutY="202.0" text="Update ">
-         <font>
-            <Font size="13.0" />
-         </font>
-      </Label>
-      <Button fx:id="showDriversBtn" layoutX="517.0" layoutY="483.0" mnemonicParsing="false" onAction="#handleDriversButton" prefHeight="25.0" prefWidth="108.0" style="-fx-background-color: orange;" text="Refresh" />
-      <Button fx:id="assignDeliveryBtn" layoutX="660.0" layoutY="483.0" mnemonicParsing="false" onAction="#handleAssignButton" prefHeight="25.0" prefWidth="108.0" style="-fx-background-color: orange;" text="Assign " />
-      <TableView fx:id="driversTable" layoutX="12.0" layoutY="53.0" opacity="0.64" prefHeight="430.0" prefWidth="757.0">
-         <columns>
-            <TableColumn fx:id="idCol" prefWidth="60.0" text="ID" />
-            <TableColumn fx:id="nameCol" prefWidth="141.33330917358398" text="Name" />
-            <TableColumn fx:id="typeCol" prefWidth="134.6667022705078" text="Type" />
-            <TableColumn fx:id="phoneCol" prefWidth="140.6666259765625" text="Phone" />
-            <TableColumn fx:id="addressCol" prefWidth="143.33328247070312" text="Address" />
-            <TableColumn fx:id="dobCol" prefWidth="135.333251953125" text="Date of Birth" />
-         </columns>
-      </TableView>
-      <HBox layoutX="14.0" layoutY="520.0" spacing="10.0" />
-      <Button fx:id="signOutBtn" layoutX="714.0" layoutY="17.0" mnemonicParsing="false" onAction="#handleSignoutButton" opacity="0.81" style="-fx-background-color: red;" text="Signout" />
-      <Button fx:id="mainMenuBtn" layoutX="600.0" layoutY="17.0" mnemonicParsing="false" onAction="#handleMainMenuButton" style="-fx-background-color: orange;" text="Main menu" />
-      <Line fx:id="line3" endX="655.3333740234375" endY="-3.814697265625E-6" layoutX="114.0" layoutY="54.0" startX="-100.0" />
-      <Button fx:id="addDriverBtn" layoutX="14.0" layoutY="483.0" onAction="#handleAddDriver" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="Add Driver" />
-      <Button fx:id="updateDriverBtn" layoutX="100.0" layoutY="483.0" onAction="#handleUpdateDriver" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="Update Driver" />
-      <Button fx:id="deleteDriverBtn" layoutX="199.0" layoutY="483.0" onAction="#handleDeleteDriver" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Delete Driver" />
-   </children>
-</AnchorPane>
+<BorderPane prefHeight="720.0" prefWidth="1120.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.DriverController">
+   <stylesheets><URL value="@styles.css" /></stylesheets>
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="page-header">
+         <VBox spacing="4.0">
+            <Label styleClass="page-title" text="Driver management" />
+            <Label styleClass="page-subtitle" text="Maintain driver details and assign qualified drivers to deliveries." />
+         </VBox>
+         <Region HBox.hgrow="ALWAYS" />
+         <Button fx:id="mainMenuBtn" onAction="#handleMainMenuButton" styleClass="secondary-button" text="Dashboard" />
+         <Button fx:id="signOutBtn" onAction="#handleSignoutButton" styleClass="secondary-button" text="Sign out" />
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="14.0" styleClass="page-content">
+         <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="app-card">
+            <VBox spacing="3.0">
+               <Label styleClass="section-title" text="Driver directory" />
+               <Label styleClass="muted-label" text="Select a row to update, delete or assign a driver." />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="searchField" accessibleText="Search driver directory" promptText="Search name, phone or type" prefWidth="260.0" />
+            <Button fx:id="showDriversBtn" onAction="#handleDriversButton" styleClass="secondary-button" text="Refresh" />
+            <Button fx:id="assignDeliveryBtn" onAction="#handleAssignButton" styleClass="primary-button" text="Assign delivery" />
+         </HBox>
+         <TableView fx:id="driversTable" VBox.vgrow="ALWAYS">
+            <placeholder>
+               <Label styleClass="muted-label" text="No drivers to display. Add a driver or adjust your search." />
+            </placeholder>
+            <columns>
+               <TableColumn fx:id="idCol" prefWidth="85.0" text="ID" />
+               <TableColumn fx:id="nameCol" prefWidth="210.0" text="Name" />
+               <TableColumn fx:id="typeCol" prefWidth="150.0" text="Employment type" />
+               <TableColumn fx:id="phoneCol" prefWidth="160.0" text="Phone" />
+               <TableColumn fx:id="addressCol" prefWidth="300.0" text="Address" />
+               <TableColumn fx:id="dobCol" prefWidth="150.0" text="Date of birth" />
+            </columns>
+         </TableView>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="app-footer">
+         <Label styleClass="muted-label" text="Driver records" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Button fx:id="addDriverBtn" onAction="#handleAddDriver" styleClass="primary-button" text="Add driver" />
+         <Button fx:id="updateDriverBtn" onAction="#handleUpdateDriver" styleClass="secondary-button" text="Edit selected" />
+         <Button fx:id="deleteDriverBtn" onAction="#handleDeleteDriver" styleClass="danger-button" text="Delete selected" />
+      </HBox>
+   </bottom>
+</BorderPane>

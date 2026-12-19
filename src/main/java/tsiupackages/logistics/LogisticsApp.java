@@ -10,16 +10,17 @@ public class LogisticsApp extends Application {
     @Override
     public void start(Stage stage) {
         try {
-            // Make sure the FXML filename matches exactly
             FXMLLoader fxmlLoader = new FXMLLoader(LogisticsApp.class.getResource("Login Screen.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 800, 533);
-            stage.setTitle("TT Logistics Company Co");
+            Scene scene = new Scene(fxmlLoader.load(), 980, 680);
+            stage.setTitle("LogisticsApp");
             stage.setScene(scene);
-            stage.setResizable(false); // Optional: prevents window resizing
+            stage.setMinWidth(780);
+            stage.setMinHeight(600);
+            stage.setResizable(true);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
-            System.err.println("Error loading Login.fxml: " + e.getMessage());
+            System.err.println("Error loading Login Screen.fxml: " + e.getMessage());
         }
     }
 

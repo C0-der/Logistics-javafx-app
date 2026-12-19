@@ -1,158 +1,125 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.ReportsController">
-   <children>
-      <!-- Background Image -->
-      <ImageView fx:id="img1" fitHeight="700.0" fitWidth="1000.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@images/reports1.jpg" />
-         </image>
-      </ImageView>
-
-      <!-- Title -->
-      <Label fx:id="lbl1" layoutX="14.0" layoutY="14.0" text="Reports &amp; Analytics Dashboard" textFill="WHITE">
-         <font>
-            <Font size="33.0" />
-         </font>
-      </Label>
-
-      <!-- Separator Line -->
-      <Line fx:id="line1" endX="668.0" layoutX="114.0" layoutY="63.0" startX="-100.0" stroke="#18ae0d" strokeWidth="2" />
-
-      <!-- Navigation Buttons -->
-      <Button fx:id="mainMenuButton" layoutX="750.0" layoutY="26.0" mnemonicParsing="false" onAction="#handleMainMenu" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="Main Menu" />
-      <Button fx:id="signoutButton" layoutX="870.0" layoutY="26.0" mnemonicParsing="false" onAction="#handleSignout" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Sign Out" />
-      <Button fx:id="refreshButton" layoutX="920.0" layoutY="640.0" mnemonicParsing="false" onAction="#handleRefresh" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="Refresh All" />
-
-      <!-- Statistics Panels -->
-      <!-- Total Vehicles -->
-      <ListView fx:id="lv1" layoutX="25.0" layoutY="80.0" prefHeight="100.0" prefWidth="180.0" style="-fx-background-color: #1a237e;" />
-      <Label fx:id="lbl2" layoutX="56.0" layoutY="95.0" text="Total Vehicles" textFill="WHITE" underline="true">
-         <font>
-            <Font size="16.0" />
-         </font>
-      </Label>
-
-      <!-- Total Drivers -->
-      <ListView fx:id="lv2" layoutX="220.0" layoutY="80.0" prefHeight="100.0" prefWidth="180.0" style="-fx-background-color: #1a237e;" />
-      <Label fx:id="lbl3" layoutX="251.0" layoutY="95.0" text="Total Drivers" textFill="WHITE" underline="true">
-         <font>
-            <Font size="16.0" />
-         </font>
-      </Label>
-
-      <!-- Total Deliveries -->
-      <ListView fx:id="lv3" layoutX="415.0" layoutY="80.0" prefHeight="100.0" prefWidth="180.0" style="-fx-background-color: #004d40;" />
-      <Label fx:id="lbl4" layoutX="446.0" layoutY="95.0" text="Total Deliveries" textFill="WHITE" underline="true">
-         <font>
-            <Font size="16.0" />
-         </font>
-      </Label>
-
-      <!-- Total Reports -->
-      <ListView fx:id="lv4" layoutX="610.0" layoutY="80.0" prefHeight="100.0" prefWidth="180.0" style="-fx-background-color: #004d40;" />
-      <Label fx:id="lbl5" layoutX="641.0" layoutY="95.0" text="Total Reports" textFill="WHITE" underline="true">
-         <font>
-            <Font size="16.0" />
-         </font>
-      </Label>
-
-      <!-- Additional Statistics -->
-      <ListView fx:id="lv5" layoutX="805.0" layoutY="80.0" prefHeight="100.0" prefWidth="170.0" style="-fx-background-color: #b71c1c;" />
-      <Label fx:id="lbl10" layoutX="825.0" layoutY="95.0" text="Maintenances" textFill="WHITE" underline="true">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-
-      <!-- Reports Table -->
-      <TableView fx:id="reportTable" layoutX="22.0" layoutY="200.0" prefHeight="220.0" prefWidth="583.0" style="-fx-background-color: white; -fx-background-radius: 5px;">
-         <columns>
-            <TableColumn fx:id="tableNameCol" prefWidth="160.0" text="Report Name" />
-            <TableColumn fx:id="tableDateCol" prefWidth="175.0" text="Date" />
-            <TableColumn fx:id="tableDescriptionCol" prefWidth="247.0" text="Description" />
-         </columns>
-      </TableView>
-
-      <!-- Report Form Panel -->
-      <Pane layoutX="675.0" layoutY="200.0" prefHeight="220.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 5px; -fx-border-color: #ccc; -fx-border-radius: 5px;">
-         <children>
-            <Label fx:id="lbl6" layoutX="110.0" layoutY="10.0" text="Create / Edit Report">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Line endX="152.6666259765625" layoutX="133.0" layoutY="30.0" startX="-100.0" stroke="#4CAF50" />
-
-            <Label fx:id="lbl7" layoutX="15.0" layoutY="45.0" text="Name:">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Label>
-            <TextField fx:id="nameField" layoutX="90.0" layoutY="42.0" prefHeight="25.0" prefWidth="190.0" promptText="Enter report name" />
-
-            <Label fx:id="lbl8" layoutX="15.0" layoutY="80.0" text="Date:">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Label>
-            <DatePicker fx:id="datePicker" layoutX="90.0" layoutY="77.0" prefHeight="25.0" prefWidth="190.0" />
-
-            <Label fx:id="lbl9" layoutX="15.0" layoutY="115.0" text="Description:">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Label>
-            <TextArea fx:id="descriptionArea" layoutX="90.0" layoutY="110.0" prefHeight="80.0" prefWidth="190.0" promptText="Enter report description" wrapText="true" />
-         </children>
-      </Pane>
-
-      <!-- Form Action Buttons -->
-      <Button fx:id="sendButton" layoutX="893.0" layoutY="425.0" mnemonicParsing="false" onAction="#handleSendReport" prefHeight="30.0" prefWidth="80.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="Send" />
-      <Button fx:id="cancelButton" layoutX="809.0" layoutY="425.0" mnemonicParsing="false" onAction="#handleCancelReport" prefHeight="30.0" prefWidth="73.0" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Clear" />
-
-      <!-- Report Management Buttons -->
-      <Button fx:id="updateButton" layoutX="25.0" layoutY="440.0" mnemonicParsing="false" onAction="#handleUpdateReport" prefWidth="110.0" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="Update Report" />
-      <Button fx:id="deleteButton" layoutX="148.0" layoutY="440.0" mnemonicParsing="false" onAction="#handleDeleteReport" prefWidth="110.0" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="Delete Report" />
-
-      <!-- View Reports Section -->
-      <Label layoutX="22.0" layoutY="485.0" text="System Reports &amp; Views" textFill="WHITE">
-         <font>
-            <Font size="18.0" />
-         </font>
-      </Label>
-      <Line endX="956.0" layoutX="22.0" layoutY="505.0" stroke="#18ae0d" strokeWidth="2" />
-
-      <!-- View Buttons - Row 1 -->
-      <Button fx:id="viewActiveDeliveriesBtn" layoutX="22.0" layoutY="520.0" mnemonicParsing="false" onAction="#handleViewActiveDeliveries" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #FF9800; -fx-text-fill: white;" text="📦 Active Deliveries View" />
-      <Button fx:id="viewDriverWorkloadBtn" layoutX="260.0" layoutY="520.0" mnemonicParsing="false" onAction="#handleViewDriverWorkload" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #9C27B0; -fx-text-fill: white;" text="👨‍✈️ Driver Workload View" />
-      <Button fx:id="viewDeliveryLogsBtn" layoutX="498.0" layoutY="520.0" mnemonicParsing="false" onAction="#handleViewDeliveryLogs" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #607D8B; -fx-text-fill: white;" text="📋 Delivery Logs (Trigger)" />
-      <Button fx:id="viewCompletedDeliveriesBtn" layoutX="736.0" layoutY="520.0" mnemonicParsing="false" onAction="#handleViewCompletedDeliveries" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="✅ Completed Deliveries" />
-
-      <!-- View Buttons - Row 2 -->
-      <Button fx:id="viewPendingDeliveriesBtn" layoutX="22.0" layoutY="575.0" mnemonicParsing="false" onAction="#handleViewPendingDeliveries" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #F44336; -fx-text-fill: white;" text="⏳ Pending Deliveries" />
-      <Button fx:id="viewVehicleMaintenanceBtn" layoutX="260.0" layoutY="575.0" mnemonicParsing="false" onAction="#handleViewVehicleMaintenance" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #00BCD4; -fx-text-fill: white;" text="🚗 Vehicle Maintenance Report" />
-      <Button fx:id="viewDriverAssignmentBtn" layoutX="498.0" layoutY="575.0" mnemonicParsing="false" onAction="#handleViewDriverAssignment" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #3F51B5; -fx-text-fill: white;" text="📊 Driver Assignments" />
-      <Button fx:id="viewDepotReportBtn" layoutX="736.0" layoutY="575.0" mnemonicParsing="false" onAction="#handleViewDepotReport" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #795548; -fx-text-fill: white;" text="🏢 Depot Report" />
-
-      <!-- View Buttons - Row 3 (NEW) -->
-      <Button fx:id="viewDeliveriesByDriverBtn" layoutX="22.0" layoutY="630.0" mnemonicParsing="false" onAction="#handleViewDeliveriesByDriver" prefHeight="40.0" prefWidth="350.0" style="-fx-background-color: #E91E63; -fx-text-fill: white;" text="📊 Total Deliveries by Driver (Function)" />
-      <Button fx:id="viewMaintenanceCostByVehicleBtn" layoutX="390.0" layoutY="630.0" mnemonicParsing="false" onAction="#handleViewMaintenanceCostByVehicle" prefHeight="40.0" prefWidth="350.0" style="-fx-background-color: #009688; -fx-text-fill: white;" text="💰 Total Maintenance Cost by Vehicle (Function)" />
-
-   </children>
-</AnchorPane>
+<BorderPane prefHeight="820.0" prefWidth="1250.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.ReportsController">
+   <stylesheets><URL value="@styles.css" /></stylesheets>
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="page-header">
+         <VBox spacing="4.0">
+            <Label fx:id="lbl1" styleClass="page-title" text="Reports and analytics" />
+            <Label styleClass="page-subtitle" text="Review fleet, delivery and maintenance performance." />
+         </VBox>
+         <Region HBox.hgrow="ALWAYS" />
+         <Button fx:id="refreshButton" onAction="#handleRefresh" styleClass="secondary-button" text="Refresh data" />
+         <Button fx:id="mainMenuButton" onAction="#handleMainMenu" styleClass="secondary-button" text="Dashboard" />
+         <Button fx:id="signoutButton" onAction="#handleSignout" styleClass="secondary-button" text="Sign out" />
+      </HBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="app-scroll-pane">
+         <content>
+            <VBox spacing="18.0" styleClass="page-content">
+               <VBox spacing="4.0">
+                  <Label styleClass="section-title" text="Operational snapshot" />
+                  <Label styleClass="muted-label" text="Current totals from the connected database." />
+               </VBox>
+               <FlowPane hgap="12.0" prefWrapLength="1100.0" vgap="12.0">
+                  <VBox minWidth="170.0" spacing="8.0" styleClass="app-card">
+                     <Label fx:id="lbl2" styleClass="kpi-label" text="Vehicles" />
+                     <Label fx:id="lv1" styleClass="kpi-value" text="—" />
+                  </VBox>
+                  <VBox minWidth="170.0" spacing="8.0" styleClass="app-card">
+                     <Label fx:id="lbl3" styleClass="kpi-label" text="Drivers" />
+                     <Label fx:id="lv2" styleClass="kpi-value" text="—" />
+                  </VBox>
+                  <VBox minWidth="170.0" spacing="8.0" styleClass="app-card">
+                     <Label fx:id="lbl4" styleClass="kpi-label" text="Deliveries" />
+                     <Label fx:id="lv3" styleClass="kpi-value" text="—" />
+                  </VBox>
+                  <VBox minWidth="170.0" spacing="8.0" styleClass="app-card">
+                     <Label fx:id="lbl5" styleClass="kpi-label" text="Saved reports" />
+                     <Label fx:id="lv4" styleClass="kpi-value" text="—" />
+                  </VBox>
+                  <VBox minWidth="170.0" spacing="8.0" styleClass="app-card">
+                     <Label fx:id="lbl10" styleClass="kpi-label" text="Maintenance records" />
+                     <Label fx:id="lv5" styleClass="kpi-value" text="—" />
+                  </VBox>
+               </FlowPane>
+               <HBox spacing="16.0">
+                  <VBox minWidth="560.0" spacing="12.0" styleClass="app-card" HBox.hgrow="ALWAYS">
+                     <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <VBox spacing="3.0">
+                           <Label styleClass="section-title" text="Saved reports" />
+                           <Label styleClass="muted-label" text="Select a row to edit or delete a report." />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="updateButton" onAction="#handleUpdateReport" styleClass="secondary-button" text="Update selected" />
+                        <Button fx:id="deleteButton" onAction="#handleDeleteReport" styleClass="danger-button" text="Delete selected" />
+                     </HBox>
+                     <TableView fx:id="reportTable" prefHeight="330.0" VBox.vgrow="ALWAYS">
+                        <placeholder><Label styleClass="muted-label" text="No saved reports yet." /></placeholder>
+                        <columns>
+                           <TableColumn fx:id="tableNameCol" prefWidth="180.0" text="Report name" />
+                           <TableColumn fx:id="tableDateCol" prefWidth="145.0" text="Date" />
+                           <TableColumn fx:id="tableDescriptionCol" prefWidth="300.0" text="Description" />
+                        </columns>
+                     </TableView>
+                  </VBox>
+                  <VBox minWidth="320.0" prefWidth="360.0" spacing="12.0" styleClass="app-card">
+                     <Label fx:id="lbl6" styleClass="section-title" text="Create or edit report" />
+                     <VBox spacing="6.0">
+                        <Label fx:id="lbl7" styleClass="login-field-label" text="Report name" />
+                        <TextField fx:id="nameField" promptText="e.g. Weekly delivery summary" />
+                     </VBox>
+                     <VBox spacing="6.0">
+                        <Label fx:id="lbl8" styleClass="login-field-label" text="Report date" />
+                        <DatePicker fx:id="datePicker" maxWidth="Infinity" />
+                     </VBox>
+                     <VBox spacing="6.0" VBox.vgrow="ALWAYS">
+                        <Label fx:id="lbl9" styleClass="login-field-label" text="Description" />
+                        <TextArea fx:id="descriptionArea" prefRowCount="5" promptText="Add a short summary of the report" wrapText="true" VBox.vgrow="ALWAYS" />
+                     </VBox>
+                     <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                        <Button fx:id="cancelButton" onAction="#handleCancelReport" styleClass="secondary-button" text="Clear form" />
+                        <Button fx:id="sendButton" onAction="#handleSendReport" styleClass="primary-button" text="Save report" />
+                     </HBox>
+                  </VBox>
+               </HBox>
+               <VBox spacing="12.0" styleClass="app-card">
+                  <VBox spacing="3.0">
+                     <Label styleClass="section-title" text="Operational views" />
+                     <Label styleClass="muted-label" text="Open a focused report for the selected operational area." />
+                  </VBox>
+                  <FlowPane hgap="10.0" prefWrapLength="1050.0" vgap="10.0">
+                     <Button fx:id="viewActiveDeliveriesBtn" onAction="#handleViewActiveDeliveries" styleClass="secondary-button" text="Active deliveries" />
+                     <Button fx:id="viewDriverWorkloadBtn" onAction="#handleViewDriverWorkload" styleClass="secondary-button" text="Driver workload" />
+                     <Button fx:id="viewDeliveryLogsBtn" onAction="#handleViewDeliveryLogs" styleClass="secondary-button" text="Delivery event log" />
+                     <Button fx:id="viewCompletedDeliveriesBtn" onAction="#handleViewCompletedDeliveries" styleClass="secondary-button" text="Completed deliveries" />
+                     <Button fx:id="viewPendingDeliveriesBtn" onAction="#handleViewPendingDeliveries" styleClass="secondary-button" text="Pending deliveries" />
+                     <Button fx:id="viewVehicleMaintenanceBtn" onAction="#handleViewVehicleMaintenance" styleClass="secondary-button" text="Vehicle maintenance" />
+                     <Button fx:id="viewDriverAssignmentBtn" onAction="#handleViewDriverAssignment" styleClass="secondary-button" text="Driver assignments" />
+                     <Button fx:id="viewDepotReportBtn" onAction="#handleViewDepotReport" styleClass="secondary-button" text="Depot summary" />
+                     <Button fx:id="viewDeliveriesByDriverBtn" onAction="#handleViewDeliveriesByDriver" styleClass="secondary-button" text="Deliveries by driver" />
+                     <Button fx:id="viewMaintenanceCostByVehicleBtn" onAction="#handleViewMaintenanceCostByVehicle" styleClass="secondary-button" text="Maintenance cost by vehicle" />
+                  </FlowPane>
+               </VBox>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

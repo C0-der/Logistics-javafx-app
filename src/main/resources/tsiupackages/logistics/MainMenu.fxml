@@ -1,55 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="533.0" prefWidth="763.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.MainMenuController">
-   <children>
-      <Pane prefHeight="533.0" prefWidth="762.0" style="-fx-background-color: dark grey;">
-         <children>
-            <ImageView fx:id="img" fitHeight="533.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/mainmenu2.jpg" />
-               </image>
-            </ImageView>
-            <Label fx:id="welcomeLabel" layoutX="14.0" layoutY="14.0" text="Welcome To the Main Menu " textFill="WHITE">
-               <font>
-                  <Font size="33.0" />
-               </font></Label>
-            <ImageView fx:id="img1" fitHeight="135.0" fitWidth="214.0" layoutX="84.0" layoutY="85.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/fleet.jpg" />
-               </image>
-            </ImageView>
-            <Button fx:id="fleetButton" layoutX="151.0" layoutY="220.0" mnemonicParsing="false" style="-fx-background-color: orange;" onAction="#handleFleet" text="View Fleet" />
-            <ImageView fx:id="img2" fitHeight="129.0" fitWidth="228.0" layoutX="489.0" layoutY="88.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/driver2.jpeg" />
-               </image>
-            </ImageView>
-            <Button fx:id="driversButton" layoutX="547.0" layoutY="220.0" mnemonicParsing="false" style="-fx-background-color: turquoise;" onAction="#handleDrivers" text="Manage Drivers" />
-            <ImageView fx:id="img3" fitHeight="129.0" fitWidth="228.0" layoutX="72.0" layoutY="327.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/Truck 1.jpg" />
-               </image>
-            </ImageView>
-            <Button fx:id="tripsButton" layoutX="111.0" layoutY="456.0" mnemonicParsing="false" style="-fx-background-color: orange;" onAction="#handleTrips" text="Trip Configuaration" />
-            <ImageView fx:id="img4" fitHeight="136.0" fitWidth="228.0" layoutX="482.0" layoutY="327.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/reports1.jpg" />
-               </image>
-            </ImageView>
-            <Button fx:id="reportsButton" layoutX="550.0" layoutY="456.0" mnemonicParsing="false" style="-fx-background-color: turquoise;" onAction="#handleReports" text="Reports Screen" />
-            <Button fx:id="exitButton" layoutX="703.0" layoutY="26.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="48.0" style="-fx-background-color: turquoise;" onAction="#handleExit" text="Exit" />
-            <Button fx:id="signoutButton" layoutX="627.0" layoutY="26.0" mnemonicParsing="false" style="-fx-background-color: orange;" onAction="#handleSignout" text="Signout" />
-            <Line fx:id="line1" endX="639.3333740234375" endY="3.814697265625E-6" layoutX="120.0" layoutY="63.0" startX="-100.0" stroke="#0ce0eb" style="-fx-fill: turquoise;" />
-         </children>
-      </Pane>
-   </children>
-</AnchorPane>
+<BorderPane prefHeight="780.0" prefWidth="1200.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.MainMenuController">
+   <stylesheets><URL value="@styles.css" /></stylesheets>
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="page-header">
+         <VBox spacing="3.0">
+            <Label styleClass="brand-title" text="LogisticsApp" />
+            <Label styleClass="page-subtitle" text="Operations workspace" />
+         </VBox>
+         <Region HBox.hgrow="ALWAYS" />
+         <Label fx:id="welcomeLabel" styleClass="status-chip" text="Welcome" />
+         <Button fx:id="signoutButton" onAction="#handleSignout" styleClass="secondary-button" text="Sign out" />
+         <Button fx:id="exitButton" onAction="#handleExit" styleClass="danger-button" text="Exit" />
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="22.0" styleClass="page-content">
+         <VBox spacing="5.0">
+            <Label styleClass="page-title" text="Operations dashboard" />
+            <Label styleClass="page-subtitle" text="Choose a workspace to manage people, assets, deliveries or performance." />
+         </VBox>
+         <TilePane alignment="TOP_LEFT" hgap="18.0" prefColumns="2" prefTileHeight="190.0" prefTileWidth="360.0" tileAlignment="TOP_LEFT" vgap="18.0">
+            <VBox fx:id="fleetCard" spacing="12.0" styleClass="module-card">
+               <Label styleClass="section-title" text="Fleet management" />
+               <Label styleClass="muted-label" text="Review vehicles, capacity and maintenance activity." wrapText="true" />
+               <Region VBox.vgrow="ALWAYS" />
+               <Button fx:id="fleetButton" onAction="#handleFleet" styleClass="primary-button" text="Open fleet" />
+            </VBox>
+            <VBox fx:id="driversCard" spacing="12.0" styleClass="module-card">
+               <Label styleClass="section-title" text="Driver management" />
+               <Label styleClass="muted-label" text="Maintain driver records and delivery assignments." wrapText="true" />
+               <Region VBox.vgrow="ALWAYS" />
+               <Button fx:id="driversButton" onAction="#handleDrivers" styleClass="primary-button" text="Open drivers" />
+            </VBox>
+            <VBox fx:id="tripsCard" spacing="12.0" styleClass="module-card">
+               <Label styleClass="section-title" text="Trips and deliveries" />
+               <Label styleClass="muted-label" text="Create deliveries, update status, assign drivers and manage depots." wrapText="true" />
+               <Region VBox.vgrow="ALWAYS" />
+               <Button fx:id="tripsButton" onAction="#handleTrips" styleClass="primary-button" text="Open trips" />
+            </VBox>
+            <VBox fx:id="reportsCard" spacing="12.0" styleClass="module-card">
+               <Label styleClass="section-title" text="Reports and analytics" />
+               <Label styleClass="muted-label" text="Review operational totals, delivery history and maintenance costs." wrapText="true" />
+               <Region VBox.vgrow="ALWAYS" />
+               <Button fx:id="reportsButton" onAction="#handleReports" styleClass="primary-button" text="Open reports" />
+            </VBox>
+         </TilePane>
+      </VBox>
+   </center>
+</BorderPane>

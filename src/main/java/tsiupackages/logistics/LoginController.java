@@ -1,27 +1,26 @@
 package tsiupackages.logistics;
 
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-import javax.sound.sampled.Line;
-import java.sql.*;
-import java.util.Optional;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Arrays;
 
 public class LoginController {
-
-    @FXML
-    private ImageView img;
-
-    @FXML
-    private Label lblTitle, lblTagline, lblLoginTitle, lblUsername, lblPassword;
-
     @FXML
     private TextField usernameField;
 
@@ -29,117 +28,145 @@ public class LoginController {
     private PasswordField passwordField;
 
     @FXML
-    private Button loginButton, cancelButton;
+    private Button loginButton;
 
     @FXML
-    private Pane loginPane;
+    private Button cancelButton;
 
     @FXML
-    private Line line;
-
-    private String currentUserRole = null;
-    private String currentUsername = null;
+    private Label loginStatusLabel;
 
     @FXML
     public void initialize() {
-        // Add any initialization code here
-        usernameField.setPromptText("Enter username");
-        passwordField.setPromptText("Enter password");
+        usernameField.requestFocus();
     }
 
     @FXML
     private void handleLogin(ActionEvent event) {
         String username = usernameField.getText().trim();
-        String password = passwordField.getText().trim();
-
-        // Validate input fields
         if (username.isEmpty()) {
-            showAlert("Validation Error", "Please enter username.", Alert.AlertType.WARNING);
+            showAlert("Validation Error", "Please enter your username.", Alert.AlertType.WARNING);
             return;
         }
 
-        if (password.isEmpty()) {
-            showAlert("Validation Error", "Please enter password.", Alert.AlertType.WARNING);
+        char[] password = passwordField.getText().toCharArray();
+        if (password.length == 0) {
+            showAlert("Validation Error", "Please enter your password.", Alert.AlertType.WARNING);
             return;
         }
 
-        // Authenticate user
         authenticateUser(username, password);
     }
 
-    private void authenticateUser(String username, String password) {
-        String query = "SELECT user_id, username, password, role FROM users WHERE username = ?";
-
-        try (Connection conn = DatabaseConfig.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(query)) {
-
-            pstmt.setString(1, username);
-            ResultSet rs = pstmt.executeQuery();
-
-            if (rs.next()) {
-                String storedPassword = rs.getString("password");
-
-                // Check password (assuming plain text for simplicity - in production, use hashing)
-                if (password.equals(storedPassword)) {
-                    currentUserRole = rs.getString("role");
-                    currentUsername = rs.getString("username");
-
-                    showAlert("Login Success", "Welcome " + currentUsername + "!", Alert.AlertType.INFORMATION);
-
-                    // Navigate to Main Menu with role-based access
-                    navigateToMainMenu();
-
-                } else {
-                    showAlert("Login Failed", "Invalid password. Please try again.", Alert.AlertType.ERROR);
-                    passwordField.clear();
+    private void authenticateUser(String username, char[] password) {
+        Task<AuthenticatedUser> task = new Task<>() {
+            @Override
+            protected AuthenticatedUser call() throws SQLException {
+                try {
+                    return findUser(username, password);
+                } finally {
+                    Arrays.fill(password, '\0');
                 }
-            } else {
-                showAlert("Login Failed", "Username not found or account is inactive.", Alert.AlertType.ERROR);
-                usernameField.clear();
+            }
+        };
+
+        setAuthenticationInProgress(true);
+        loginStatusLabel.setText("Signing in...");
+        task.setOnSucceeded(event -> {
+            setAuthenticationInProgress(false);
+            AuthenticatedUser user = task.getValue();
+            if (user == null) {
                 passwordField.clear();
+                loginStatusLabel.setText("Username or password is incorrect.");
+                return;
             }
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-            showAlert("Database Error", "Could not connect to database: " + e.getMessage(), Alert.AlertType.ERROR);
+            loginStatusLabel.setText("");
+            navigateToMainMenu(user.role, user.username);
+        });
+        task.setOnFailed(event -> {
+            setAuthenticationInProgress(false);
+            passwordField.clear();
+            loginStatusLabel.setText("Unable to sign in. Check the database connection.");
+            System.err.println("Authentication failed: " + task.getException().getMessage());
+        });
+
+        Thread authenticationThread = new Thread(task, "logistics-authentication");
+        authenticationThread.setDaemon(true);
+        authenticationThread.start();
+    }
+
+    private AuthenticatedUser findUser(String username, char[] password) throws SQLException {
+        String query = "SELECT user_id, username, password, role FROM users WHERE username = ?";
+        try (Connection connection = DatabaseConfig.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, username);
+
+            int userId;
+            String storedUsername;
+            String storedPassword;
+            String role;
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (!resultSet.next()) {
+                    return null;
+                }
+                userId = resultSet.getInt("user_id");
+                storedUsername = resultSet.getString("username");
+                storedPassword = resultSet.getString("password");
+                role = resultSet.getString("role");
+            }
+
+            if (!PasswordHasher.verify(password, storedPassword)) {
+                return null;
+            }
+
+            if (PasswordHasher.needsUpgrade(storedPassword)) {
+                String updateQuery = "UPDATE users SET password = ? WHERE user_id = ?";
+                try (PreparedStatement update = connection.prepareStatement(updateQuery)) {
+                    update.setString(1, PasswordHasher.hash(password));
+                    update.setInt(2, userId);
+                    update.executeUpdate();
+                }
+            }
+
+            return new AuthenticatedUser(storedUsername, role);
         }
     }
 
-    private void navigateToMainMenu() {
+    private void setAuthenticationInProgress(boolean inProgress) {
+        loginButton.setDisable(inProgress);
+        cancelButton.setDisable(inProgress);
+        usernameField.setDisable(inProgress);
+        passwordField.setDisable(inProgress);
+    }
+
+    private void navigateToMainMenu(String role, String username) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("MainMenu.fxml"));
             Parent root = loader.load();
 
-            // Get the controller and pass the user role
             MainMenuController mainMenuController = loader.getController();
-            mainMenuController.setUserRole(currentUserRole, currentUsername);
+            mainMenuController.setUserRole(role, username);
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Main Menu - TT Logistics");
-            stage.setMaximized(false);
+            stage.setScene(new Scene(root, 1200, 780));
+            stage.setTitle("LogisticsApp");
+            stage.setMinWidth(980);
+            stage.setMinHeight(680);
+            stage.setResizable(true);
             stage.show();
-
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
-            showAlert("Navigation Error", "Could not load Main Menu: " + e.getMessage(), Alert.AlertType.ERROR);
+            showAlert("Navigation Error", "Could not load the main menu.", Alert.AlertType.ERROR);
         }
     }
 
     @FXML
     private void handleCancel(ActionEvent event) {
-        Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmAlert.setTitle("Cancel Login");
-        confirmAlert.setHeaderText("Confirm Cancellation");
-        confirmAlert.setContentText("Are you sure you want to cancel login?");
-
-        Optional<ButtonType> result = confirmAlert.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK) {
-            usernameField.clear();
-            passwordField.clear();
-            usernameField.requestFocus();
-            showAlert("Cancelled", "Login cancelled. Please try again.", Alert.AlertType.INFORMATION);
-        }
+        usernameField.clear();
+        passwordField.clear();
+        loginStatusLabel.setText("");
+        usernameField.requestFocus();
     }
 
     private void showAlert(String title, String content, Alert.AlertType type) {
@@ -148,5 +175,15 @@ public class LoginController {
         alert.setHeaderText(null);
         alert.setContentText(content);
         alert.showAndWait();
+    }
+
+    private static final class AuthenticatedUser {
+        private final String username;
+        private final String role;
+
+        private AuthenticatedUser(String username, String role) {
+            this.username = username;
+            this.role = role;
+        }
     }
 }
