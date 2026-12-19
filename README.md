@@ -2,6 +2,13 @@
 
 LogisticsApp is a JavaFX desktop application for managing drivers, vehicles, depots, deliveries, maintenance, and operational reports. It uses MySQL for persistent data.
 
+## Project policies
+
+- [License](LICENSE) — MIT License.
+- [Security policy](SECURITY.md) — vulnerability reporting guidance.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — expectations for project participation.
+- [Contributing](CONTRIBUTING.md) — development and pull request guidance.
+
 ## Requirements
 
 - JDK 25
