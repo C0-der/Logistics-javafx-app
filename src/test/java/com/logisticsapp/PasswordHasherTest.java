@@ -1,4 +1,4 @@
-package tsiupackages.logistics;
+package com.logisticsapp;
 
 import org.junit.jupiter.api.Test;
 

@@ -61,8 +61,8 @@ Run the unit tests with:
 
 ## Project layout
 
-- `src\main\java\tsiupackages\logistics` — JavaFX application, controllers, database configuration, and password hashing.
-- `src\main\resources\tsiupackages\logistics` — FXML screens and the shared stylesheet.
+- `src\main\java\com\logisticsapp` — JavaFX application, controllers, database configuration, and password hashing.
+- `src\main\resources\com\logisticsapp` — FXML screens and the shared stylesheet.
 - `database\logistics.sql` — MySQL schema, views, routines, and triggers.
 - `.env.example` — template for local database settings.
 
@@ -75,20 +75,21 @@ Previously stored plain-text passwords remain usable: they are upgraded only aft
 ## Changes in this update
 
 - `pom.xml` — configured a current Maven Surefire provider so JUnit 5 tests are discovered and run.
+- `pom.xml`, `src\main\java\module-info.java`, and Java/resource source paths — changed the package and module to `com.logisticsapp` and updated FXML, Maven launch, and project references.
 - `database/logistics.sql` — clarified the legacy-password upgrade and account-provisioning comments; no DDL changed.
-- `src\main\java\tsiupackages\logistics\LogisticsApp.java` and `ResponsiveLayout.java` — open the application maximized by default and switch the shared screens to compact spacing when the window width drops below 1100 px.
-- `src\main\java\tsiupackages\logistics\LoginController.java` — moved database authentication off the JavaFX UI thread, unified invalid-credential feedback, removed the success popup, and upgrades legacy passwords after successful authentication.
-- `src\main\java\tsiupackages\logistics\PasswordHasher.java` — added salted PBKDF2-HMAC-SHA256 password hashing and legacy-password verification.
-- `src\main\java\tsiupackages\logistics\SvgIcon.java` — added reusable JavaFX vector icons using built-in `SVGPath`, without adding an icon dependency.
-- `src\main\java\tsiupackages\logistics\MainMenuController.java` and `MainMenu.fxml` — added a role-aware operations dashboard, consistent user context, and deny-by-default navigation for unrecognized roles.
-- `src\main\java\tsiupackages\logistics\DriverController.java` and `Driver-Management.fxml` — refreshed the driver directory, filtering/sorting, and administrator-only write actions.
-- `src\main\java\tsiupackages\logistics\FleetController.java` and `Fleet-Management.fxml` — refreshed fleet and maintenance screens and restricted write actions to administrators.
-- `src\main\java\tsiupackages\logistics\TripController.java` and `Trip-Management.fxml` — refreshed delivery/depot workflows, improved dialog layouts, restricted workspace actions by role, and aligned delivery status choices with the database's `Completed` value.
-- `src\main\java\tsiupackages\logistics\ReportsController.java` and `Reports-Screen.fxml` — refreshed the reports dashboard and KPI display; report changes are administrator-only.
-- `src\main\resources\tsiupackages\logistics\Login Screen.fxml` — replaced the starter login layout with a branded sign-in form and inline status feedback.
-- `src\main\resources\tsiupackages\logistics\styles.css` — added shared colors, typography, cards, buttons, focus states, tables, dialog styles, and icon colors.
-- `src\test\java\tsiupackages\logistics\PasswordHasherTest.java` — added tests for correct/wrong passwords and legacy-password upgrade behavior.
-- Removed the seven tracked, unreferenced assets `Truck 1.jpg`, `driver2.jpeg`, `fleet.jpg`, `mainmenu2.jpg`, `reports1.jpg`, `trip2.jpg`, and `welcome page.jpg` from `src\main\resources\tsiupackages\logistics\images`.
+- `src\main\java\com\logisticsapp\LogisticsApp.java` and `ResponsiveLayout.java` — open the application maximized by default and switch the shared screens to compact spacing when the window width drops below 1100 px.
+- `src\main\java\com\logisticsapp\LoginController.java` — moved database authentication off the JavaFX UI thread, unified invalid-credential feedback, removed the success popup, and upgrades legacy passwords after successful authentication.
+- `src\main\java\com\logisticsapp\PasswordHasher.java` — added salted PBKDF2-HMAC-SHA256 password hashing and legacy-password verification.
+- `src\main\java\com\logisticsapp\SvgIcon.java` — added reusable JavaFX vector icons using built-in `SVGPath`, without adding an icon dependency.
+- `src\main\java\com\logisticsapp\MainMenuController.java` and `MainMenu.fxml` — added a role-aware operations dashboard, consistent user context, and deny-by-default navigation for unrecognized roles.
+- `src\main\java\com\logisticsapp\DriverController.java` and `Driver-Management.fxml` — refreshed the driver directory, filtering/sorting, and administrator-only write actions.
+- `src\main\java\com\logisticsapp\FleetController.java` and `Fleet-Management.fxml` — refreshed fleet and maintenance screens and restricted write actions to administrators.
+- `src\main\java\com\logisticsapp\TripController.java` and `Trip-Management.fxml` — refreshed delivery/depot workflows, improved dialog layouts, restricted workspace actions by role, and aligned delivery status choices with the database's `Completed` value.
+- `src\main\java\com\logisticsapp\ReportsController.java` and `Reports-Screen.fxml` — refreshed the reports dashboard and KPI display; report changes are administrator-only.
+- `src\main\resources\com\logisticsapp\Login Screen.fxml` — replaced the starter login layout with a branded sign-in form and inline status feedback.
+- `src\main\resources\com\logisticsapp\styles.css` — added shared colors, typography, cards, buttons, focus states, tables, dialog styles, and icon colors.
+- `src\test\java\com\logisticsapp\PasswordHasherTest.java` — added tests for correct/wrong passwords and legacy-password upgrade behavior.
+- Removed the seven tracked, unreferenced assets `Truck 1.jpg`, `driver2.jpeg`, `fleet.jpg`, `mainmenu2.jpg`, `reports1.jpg`, `trip2.jpg`, and `welcome page.jpg` from the resources image directory.
 
 ## Before production use
 

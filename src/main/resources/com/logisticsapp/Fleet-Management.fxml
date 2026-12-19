@@ -9,9 +9,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
-<?import tsiupackages.logistics.SvgIcon?>
+<?import com.logisticsapp.SvgIcon?>
 
-<BorderPane prefHeight="800.0" prefWidth="1200.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tsiupackages.logistics.FleetController">
+<BorderPane prefHeight="800.0" prefWidth="1200.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.logisticsapp.FleetController">
    <stylesheets><URL value="@styles.css" /></stylesheets>
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="page-header">

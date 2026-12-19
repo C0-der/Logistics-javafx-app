@@ -1,4 +1,4 @@
-module tsiupackages.logistics {
+module com.logisticsapp {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
@@ -6,6 +6,6 @@ module tsiupackages.logistics {
     requires mysql.connector.j;
 
 
-    opens tsiupackages.logistics to javafx.fxml;
-    exports tsiupackages.logistics;
+    opens com.logisticsapp to javafx.fxml;
+    exports com.logisticsapp;
 }

@@ -1,4 +1,4 @@
-package tsiupackages.logistics;
+package com.logisticsapp;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;

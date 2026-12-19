@@ -1,4 +1,4 @@
-package tsiupackages.logistics;
+package com.logisticsapp;
 
 import javafx.beans.value.ChangeListener;
 import javafx.scene.Scene;

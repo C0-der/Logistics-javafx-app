@@ -1,4 +1,4 @@
-package tsiupackages.logistics;
+package com.logisticsapp;
 
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
