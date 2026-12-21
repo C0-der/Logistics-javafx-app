@@ -1,4 +1,4 @@
-# LogisticsApp
+## LogisticsApp
 
 LogisticsApp is a JavaFX desktop application for managing drivers, vehicles, depots, deliveries, maintenance, and operational reports. It uses MySQL for persistent data.
 
