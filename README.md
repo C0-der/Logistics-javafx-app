@@ -2,6 +2,28 @@
 
 LogisticsApp is a JavaFX desktop application for managing drivers, vehicles, depots, deliveries, maintenance, and operational reports. It uses MySQL for persistent data.
 
+## Screenshots
+
+# Dashboard
+
+<img width="952" height="522" alt="Screenshot 2026-12-21 173209" src="https://github.com/user-attachments/assets/25a8321f-5686-4f1f-8fc9-601f99fd8e47" />
+
+# Fleet Management
+
+<img width="959" height="520" alt="Screenshot 2026-12-21 173234" src="https://github.com/user-attachments/assets/dfe04ecf-7769-42c9-8ba6-1df475e2dce5" />
+
+# Driver Management
+
+<img width="959" height="515" alt="Screenshot 2026-12-21 173307" src="https://github.com/user-attachments/assets/0467de05-ebc8-4dce-827f-ab9a404935c0" />
+
+# Trips and Deliveries
+
+<img width="959" height="521" alt="Screenshot 2026-12-21 173400" src="https://github.com/user-attachments/assets/d929e773-cd30-41f8-9d48-83fcad9a743c" />
+
+# Reports and Analytics
+
+<img width="948" height="518" alt="Screenshot 2026-12-21 173346" src="https://github.com/user-attachments/assets/e332db01-1218-4f45-abf9-ee66e937dd99" />
+
 ## Project policies
 
 - [License](LICENSE) — MIT License.
